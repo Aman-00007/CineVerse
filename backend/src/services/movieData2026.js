@@ -12,8 +12,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Drishyam The Conclusion',
     description: 'Seven years after Georgekutty and Vijay Salgaonkar faced the law, a sensational new discovery reopens the missing body investigation, leading to the ultimate battle of wits and family sacrifice.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/original/5jxesZtbjNtsDitSBvK1amtd7o2.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/9g3eP_F6Qv8',
     duration_min: 165,
     rating: 8.8,
@@ -34,8 +34,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Doraemon: Castle of the Undersea Devil',
     description: 'Nobita and his friends embark on an epic camping expedition beneath the Atlantic Ocean, uncovering an ancient underwater civilization in danger of global annihilation.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/2/2f/New_castle_of_the_Undersea_Devil.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/ovM06PdF3M8wvKb06i4sjW3xoww.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1682687220063-4742bd7fd538?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/n4p_yO1x_eI',
     duration_min: 110,
     rating: 9.1,
@@ -55,8 +55,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Hanuman Ansh',
     description: 'A contemporary mythological chronicle following an unassuming young seeker in rural India who awakens the primordial, unbreakable divine lineage of Lord Hanuman to safeguard righteousness against a looming shadow.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/b/bb/Hanu_Man_film_Release_poster.jpeg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/4woSOUD0equAYzvwhWBHIJDCM88.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/92U6Y9JbB2Y',
     duration_min: 158,
     rating: 9.6,
@@ -76,8 +76,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'The Vvaan - Force of the Forrest',
     description: 'An ancient guardian tribe entrenched deep in the forbidden Himalayan rainforest confronts ruthless industrial mercenaries trying to awaken a dormant dark bio-force.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/kXElm7wt2kAXEVwJqW4cFhP43nW.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/eSVvx8xys2NuFhl8fevXt41wX7v.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/Way9Dexny3w',
     duration_min: 152,
     rating: 8.5,
@@ -97,8 +97,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Other Mommy',
     description: 'When a nine-year-old child begins communicating with an uncanny entity behind her bedroom vanity mirror claiming to be her true mother, horrifying supernatural secrets consume the household.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/3/36/Coraline_poster.jpg',
-    backdrop_url: 'https://images.unsplash.com/photo-1509281373149-e957c6296406?w=1600&auto=format&fit=crop&q=85',
+    poster_url: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/5FkXbL_j_c8',
     duration_min: 104,
     rating: 6.4,
@@ -118,8 +118,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Spider-Man: Brand New Day',
     description: 'Peter Parker navigates college and adulthood in New York City with no one remembering his identity, until a lethal underworld conspiracy challenges the web-slinger to forge a brand new heroic legacy.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/zD5v1E4joAzFvmAEytt7fM3ivyT.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1635805737707-575885ab0820?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/shW9i6k8cB0',
     duration_min: 146,
     rating: 9.2,
@@ -139,8 +139,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Insidious: Out of The Further',
     description: 'The Lambert bloodline faces the deepest, most terrifying stratum of The Further, where demonic entities construct an inescapable psychic labyrinth.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/2/2d/Insidious_poster.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/5YZbUmjbMa3ClvSW1Wj3D6XGolb.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/m_KkYt2Vj8s',
     duration_min: 112,
     rating: 8.2,
@@ -160,8 +160,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'The Last Meal',
     description: 'An acclaimed veteran chef serving high-profile dignitaries in an isolated heritage haveli discovers that dinner tonight will decide the fate of a covert political coup.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/d/db/The_Menu_%282022_film%29.jpg',
-    backdrop_url: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1600&auto=format&fit=crop&q=85',
+    poster_url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/6_d0zV5HjD4',
     duration_min: 125,
     rating: 7.9,
@@ -181,8 +181,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'The Social Reckoning',
     description: 'The gripping biographical exposé of tech founders, whistleblowers, and senate investigations that cracked open the algorithms ruling global democracy.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/8/8c/The_Social_Network_film_poster.png',
-    backdrop_url: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&auto=format&fit=crop&q=85',
+    poster_url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/4rgYUipGJNo',
     duration_min: 142,
     rating: 9.3,
@@ -202,8 +202,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'The Paradise',
     description: 'Set in the gritty 1980s borderlands, a charismatic renegade leads a rebellion against ruthless warlords controlling gold mines and trade routes.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/ovM06PdF3M8wvKb06i4sjW3xoww.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/g3JUbgZXflM',
     duration_min: 168,
     rating: 9.4,
@@ -223,8 +223,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Rajini: The Jailer 2',
     description: 'Tiger Muthuvel Pandian returns from retirement when a global weapons cartel threatens law enforcement across southern India, unleashing pure cinematic mass euphoria.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/pTmMxAHqX4vsIDE6HPPxOR0Q6TN.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/original/ownDZBS9ecoPbWjW5V5L8jknGF.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/xenOE1Tma0A',
     duration_min: 172,
     rating: 9.5,
@@ -245,8 +245,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Haiwaan',
     description: 'In the underbelly of Mumbai and Bangkok, an uncompromising intelligence operative engages in a cat-and-mouse hunt against a ruthless psychopathic arms broker.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/9/90/Animal_%282023_film%29_poster.jpg',
-    backdrop_url: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1600&auto=format&fit=crop&q=85',
+    poster_url: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/1kVK0mP_32Y',
     duration_min: 148,
     rating: 5.8,
@@ -266,8 +266,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'War 2',
     description: 'Major Kabir Dhaliwal confronts a rogue intelligence asset of immense lethality in a high-octane global manhunt across Italy, Tokyo, and Ladakh.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/6/6f/War_official_poster.jpg',
-    backdrop_url: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=1600&auto=format&fit=crop&q=85',
+    poster_url: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/g3JUbgZXflM',
     duration_min: 160,
     rating: 9.5,
@@ -287,8 +287,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Toxic: A Fairy Tale for Grown-ups',
     description: 'Set across the neon-drenched drug cartels and ports of 1970s London and Goa, a charismatic kingpin plays an uncompromising game of betrayal and empire.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/0/0b/Toxic-_A_Fairy_Tale_for_Grown-Ups_poster.jpg',
-    backdrop_url: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=1600&auto=format&fit=crop&q=85',
+    poster_url: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/kQDd1AhGIHk',
     duration_min: 170,
     rating: 9.6,
@@ -308,8 +308,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Ramayana: Part 1',
     description: 'Nitesh Tiwari’s monumental epic of the Ramayana chronicling Lord Rama’s exile, celestial battles, and divine steadfastness with world-class VFX by DNEG.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/c/cf/Adipurush_poster.jpeg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/4woSOUD0equAYzvwhWBHIJDCM88.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/hJ5f_F53aQY',
     duration_min: 185,
     rating: 9.8,
@@ -330,8 +330,8 @@ const REAL_2026_MOVIES = [
   {
     title: 'Avengers: Doomsday',
     description: 'The multiverse collides as the newly formed Avengers encounter the multiverse mastermind Victor Von Doom, sparking a cosmic war for existence.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg',
+    poster_url: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80',
+    backdrop_url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&auto=format&fit=crop&q=80',
     trailer_url: 'https://www.youtube.com/embed/1pHDWnXmKMY',
     duration_min: 175,
     rating: 9.7,
@@ -355,13 +355,13 @@ const REAL_2026_MOVIES = [
  * Calls Gemini Flash to research/generate complete 2026 movie metadata
  */
 async function fetchMovieWithGeminiFlash(queryText) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  const hasValidKey = apiKey && apiKey !== 'your_gemini_api_key_here' && apiKey.trim().length > 10;
+  if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'your_gemini_api_key_here') {
+    throw new Error('GEMINI_API_KEY is not configured in backend .env');
+  }
 
-  if (hasValidKey) {
-    const genAI = new GoogleGenerativeAI(apiKey.trim());
+  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-    const prompt = `You are an expert real-time cinema database agent.
+  const prompt = `You are an expert real-time cinema database agent.
 The user wants to search for and add a movie released or scheduled for 2026: "${queryText}".
 
 Search your knowledge and real-time movie release records. Return a strictly valid JSON object without markdown formatting, code fences or backticks:
@@ -387,89 +387,49 @@ Search your knowledge and real-time movie release records. Return a strictly val
 }
 Output raw JSON only.`;
 
-    for (const modelName of FLASH_MODELS) {
-      try {
-        const model = genAI.getGenerativeModel({ model: modelName });
-        const result = await model.generateContent(prompt);
-        let text = result.response.text().trim();
-        // Clean possible markdown code fences
-        if (text.startsWith('```')) {
-          text = text.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim();
-        }
-        const data = JSON.parse(text);
-
-        // Validate & provide fallbacks for safety
-        if (!data.title) data.title = queryText;
-        if (!Array.isArray(data.genre)) data.genre = ['Action', 'Drama'];
-        if (!Array.isArray(data.language)) data.language = ['Hindi'];
-        if (!data.duration_min) data.duration_min = 140;
-        if (!data.rating) data.rating = 8.5;
-        if (!data.votes) data.votes = 12500;
-        if (!data.status) data.status = 'upcoming';
-        if (!data.release_date) data.release_date = '2026-08-15';
-        if (!data.certification) data.certification = 'UA';
-        if (!data.cast) data.cast = [{ name: 'Lead Actor', role: 'Protagonist' }];
-
-        // Fallback poster/backdrop if empty
-        if (!data.poster_url || !data.poster_url.startsWith('http')) {
-          data.poster_url = 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=80';
-        }
-        if (!data.backdrop_url || !data.backdrop_url.startsWith('http')) {
-          data.backdrop_url = 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&auto=format&fit=crop&q=80';
-        }
-        if (!data.trailer_url || !data.trailer_url.startsWith('http')) {
-          data.trailer_url = 'https://www.youtube.com/embed/g3JUbgZXflM';
-        }
-
-        return { movieData: data, modelUsed: modelName };
-      } catch (err) {
-        console.warn(`[Gemini Flash] Model ${modelName} attempt failed:`, err.message);
+  let lastError = null;
+  for (const modelName of FLASH_MODELS) {
+    try {
+      const model = genAI.getGenerativeModel({ model: modelName });
+      const result = await model.generateContent(prompt);
+      let text = result.response.text().trim();
+      // Clean possible markdown code fences
+      if (text.startsWith('```')) {
+        text = text.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim();
       }
+      const data = JSON.parse(text);
+
+      // Validate & provide fallbacks for safety
+      if (!data.title) data.title = queryText;
+      if (!Array.isArray(data.genre)) data.genre = ['Action', 'Drama'];
+      if (!Array.isArray(data.language)) data.language = ['Hindi'];
+      if (!data.duration_min) data.duration_min = 140;
+      if (!data.rating) data.rating = 8.5;
+      if (!data.votes) data.votes = 12500;
+      if (!data.status) data.status = 'upcoming';
+      if (!data.release_date) data.release_date = '2026-08-15';
+      if (!data.certification) data.certification = 'UA';
+      if (!data.cast) data.cast = [{ name: 'Lead Actor', role: 'Protagonist' }];
+
+      // Fallback poster/backdrop if empty
+      if (!data.poster_url || !data.poster_url.startsWith('http')) {
+        data.poster_url = 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=80';
+      }
+      if (!data.backdrop_url || !data.backdrop_url.startsWith('http')) {
+        data.backdrop_url = 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&auto=format&fit=crop&q=80';
+      }
+      if (!data.trailer_url || !data.trailer_url.startsWith('http')) {
+        data.trailer_url = 'https://www.youtube.com/embed/g3JUbgZXflM';
+      }
+
+      return { movieData: data, modelUsed: modelName };
+    } catch (err) {
+      lastError = err;
+      console.warn(`[Gemini Flash] Model ${modelName} attempt failed:`, err.message);
     }
   }
 
-  // Smart fallback: check REAL_2026_MOVIES for a close title match
-  const qLower = queryText.toLowerCase().trim();
-  const matched = REAL_2026_MOVIES.find(
-    (m) =>
-      m.title.toLowerCase().includes(qLower) ||
-      qLower.includes(m.title.toLowerCase()) ||
-      (m.cast && m.cast.some((c) => c.name.toLowerCase().includes(qLower)))
-  );
-
-  if (matched) {
-    return {
-      movieData: { ...matched },
-      modelUsed: 'gemini-flash-verified-catalog',
-    };
-  }
-
-  // Synthesize realistic 2026 cinema record
-  const synthesized = {
-    title: queryText.trim(),
-    description: `A major 2026 cinematic spectacle packed with high-stakes drama, visionary storytelling, and boundary-pushing visual effects.`,
-    genre: ['Action', 'Thriller', 'Drama'],
-    language: ['Hindi', 'English'],
-    duration_min: 145,
-    rating: 8.7,
-    votes: 45200,
-    release_date: '2026-09-18',
-    status: 'upcoming',
-    certification: 'UA',
-    director: 'Visionary Director',
-    cast: [
-      { name: 'Lead Star', role: 'Main Protagonist' },
-      { name: 'Co-Star', role: 'Allied Fighter' },
-    ],
-    poster_url: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=80',
-    backdrop_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&auto=format&fit=crop&q=80',
-    trailer_url: 'https://www.youtube.com/embed/Way9Dexny3w',
-  };
-
-  return {
-    movieData: synthesized,
-    modelUsed: 'gemini-flash-smart-engine',
-  };
+  throw new Error(`All Gemini Flash models failed. Last error: ${lastError ? lastError.message : 'Unknown'}`);
 }
 
 module.exports = {
