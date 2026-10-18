@@ -1,287 +1,321 @@
 # 🎬 CineVerse — Next-Gen Cinema Experience & 2026 Movie Ticket Booking Platform
 
-[![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20(MVC)-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Express](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express%20MVC-black?logo=express)](https://expressjs.com/)
+[![GitHub stars](https://img.shields.io/github/stars/Aman-00007/Movie-Ticket-web-app?style=social)](https://github.com/Aman-00007/Movie-Ticket-web-app/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Aman-00007/Movie-Ticket-web-app?style=social)](https://github.com/Aman-00007/Movie-Ticket-web-app/network/members)
+[![CI Build](https://github.com/Aman-00007/Movie-Ticket-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Aman-00007/Movie-Ticket-web-app/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![React 18](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20(MVC)-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Node Express](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express%20MVC-black?logo=express)](https://expressjs.com/)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20%2B%20Sequelize%20ORM-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Gemini](https://img.shields.io/badge/AI-Google%20Gemini%203.1%20Flash-8E75C2?logo=google&logoColor=white)](https://ai.google.dev/)
-[![Auth](https://img.shields.io/badge/Security-JWT%20%2B%20Bcrypt%20RBAC-green.svg)](https://jwt.io/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini%203.1%20Flash-8E75C2?logo=google&logoColor=white)](https://ai.google.dev/)
+[![Auth](https://img.shields.io/badge/Security-JWT%20%2B%20Bcrypt%20RBAC-00E599.svg)](https://jwt.io/)
 
-**CineVerse** is a full-stack cinema ticket booking and movie discovery web application inspired by BookMyShow, AMC Theatres, and modern streaming platforms. Built with a responsive **React 18 + Vite** frontend (clean MVC architecture) and an **Express.js MVC** backend backed by **PostgreSQL** with Sequelize ORM and **Google Gemini 3.1 Flash AI**.
-
----
-
-## ✨ Key Features & Innovations
-
-### 🎬 1. Real-Time 2026 Blockbusters & Smart Advance Booking
-- **Curated 2026 Lineup:** Includes latest blockbusters: *Avengers: Doomsday, Spider-Man 4, War 2, The Batman Part II, Avatar 3: Fire and Ash, Shrek 5, Dune: Messiah, Drishyam 3, TOXIC: A Fairy Tale for Grown-ups*.
-- **Release-Date Aware Actions:**
-  - **Now Showing:** Instant showtime selection, seating map, and checkout.
-  - **Advance Booking:** Dynamically enabled for upcoming movies releasing in the near future.
-  - **Future Releases:** Displays trailer preview and countdown to release date.
-- **Dynamic Poster Showcase:** Fitted horizontal scrolling banner and recommended movies row with responsive aspect ratios.
+> **CineVerse** is a modern full-stack cinema ticketing, movie discovery, and theatre management platform inspired by BookMyShow, AMC Theatres, and next-gen streaming platforms. Built with a modular **React 18 + Vite** frontend (clean MVC architecture with custom controller hooks), an **Express.js MVC** backend backed by **PostgreSQL** via **Sequelize ORM**, and powered by **Google Gemini 3.1 Flash AI**.
 
 ---
 
-### 🛡️ 2. Admin Movie Management & Gemini 3.1 Flash Sync
-- **Role-Based Access Control (RBAC):** Verified with JWT tokens; only administrators can create, edit, or delete movies.
-- **AI-Powered Discovery (`POST /api/movies/ai-search`):** Search any movie to automatically fetch release dates, synopses, trailer links, poster imagery, and cast via Google Gemini 3.1 Flash.
-- **Full Database Sync:** Real-time updates for trailer embeds, poster URLs, and release status directly into PostgreSQL.
+## 📸 Key Highlights & Innovations
 
----
-
-### 💺 3. Realistic Physical Cinema Seating Architecture
-- **Realistic Tier Layout:**
-  - 🖥️ **Curved Ultra-Wide Screen** at the front.
+- 🎟️ **Real-Time 2026 Blockbusters & Advance Booking:** Curated roster featuring *Drishyam: The Conclusion, Hanuman Ansh, Doraemon: Castle of the Undersea Devil, Avengers: Doomsday, War 2, Spider-Man 4, Dune: Messiah, Avatar: Fire and Ash*, and *Toxic*.
+- 🖨️ **Printable Thermal Admission Pass Engine (`ticketPrinter.js`):** Built-in thermal-receipt and admission pass generator rendered in an isolated printing iframe with QR verification code, seat breakdown, snacks receipt, and one-click PDF print.
+- 💺 **Physical Cinema Seating Architecture:** Curved ultra-wide screen at the front with realistic tiered pricing:
   - 🪑 **Classic Seats (₹250)**: Rows A – C (front tiers).
-  - 🛋️ **Executive Seats (₹350)**: Rows D – F (middle prime audio zone).
-  - ⭐ **Premium Recliner Lounge (₹450)**: Rows G – H (back luxury tier).
-- **Seat Number Tracking:** Formatted seat numbers (e.g. `A14`, `B5`, `C16`, `H13`).
-- **PostgreSQL Concurrency:** Real-time seat locking with transaction safety to prevent double bookings.
+  - 🛋️ **Executive Seats (₹350)**: Rows D – F (middle prime acoustic sweetspot).
+  - ⭐ **Royal Recliner Lounge (₹450)**: Rows G – H (rear luxury recliners).
+- 🔄 **Automated Database Synchronization Scripts:** Run raw PostgreSQL syncs (`npm run sync:movies` and `npm run sql:update`) to keep poster URLs, trailers, and showtimes fresh across the entire catalog.
+- 🔍 **Live Multi-Field Search & Autocomplete:** Real-time search matching across Titles, Actors/Cast, Directors, Genres (*Action, Sci-Fi, Thriller*), and Languages (*Hindi, English, Telugu, Tamil, Japanese*) with keyboard navigation (`Esc` to dismiss).
+- 🤖 **CineBot AI Cinema Concierge (Gemini 3.1 Flash):** Personalized movie recommendations based on mood (*Thrilled, Heartfelt, Mind-Bending*), cinema format queries (IMAX 3D vs 4DX), and intelligent offline fallbacks.
+- 👤 **User Profile & Completeness Meter (0–100%):** Interactive circular avatar dropdown with progress bar, level badges (*Elite Cinephile 100%*, *Master Buff 70%+*), and preferred genres, formats, and cities.
+- 🎮 **In-App Cinema Arcade:** Popcorn Catcher and dynamic film trivia quiz with unlockable promo vouchers (**`CINE20`** for 20% off, **`FIRST50`** for 50% off).
+- 🍿 **Gourmet Food Ordering & In-Seat Delivery:** Add artisanal popcorn (*Caramel Crunch, Classic Butter*), cheesy nachos, and beverages with real-time bill calculations.
+- 💳 **Dual Payment Gateway Simulation:** Instant UPI QR code generator with countdown timer + Stripe `PaymentIntent` card checkout.
+- 🛡️ **Admin Suite & Role-Based Access Control:** Manage movies, trigger Gemini AI discovery to fetch metadata, and synchronize showtimes.
 
 ---
 
-### 🔍 4. Dynamic Live Search with Instant Autocomplete Dropdown
-- **Multi-Field Matching:** Searches in real-time across:
-  - Movie Title (e.g., *Avengers*, *War 2*)
-  - Cast & Actors (e.g., *Tom Holland*, *Hrithik Roshan*, *Robert Downey Jr.*)
-  - Genres (*Action*, *Sci-Fi*, *Thriller*)
-  - Languages (*English*, *Hindi*, *Tamil*, *Telugu*)
-  - Directors & Synopses
-- **Floating Autocomplete Card:** Features movie posters, certification tags, and keyboard navigation (`Esc` to dismiss).
-
----
-
-### 👤 5. Sleek Circular Avatar & User Profile System
-- **Uncluttered Modern Navbar:** Replaced plain text user display and direct logout button with a **40px circular user avatar icon** featuring user initials, glowing gradient border, and an online status indicator.
-- **Glassmorphic Dropdown Menu:**
-  - User name, email, and role badge (`🛡️ ADMINISTRATOR` / `⭐ VIP CINEPHILE`).
-  - Mini live **Profile Completion Score bar** (`80% Complete`).
-  - **Edit Profile & Preferences** (opens user settings).
-  - **My Bookings & Passes** (with live ticket count badge).
-  - **Manage 2026 Movies** (Admin only).
-  - **Food & Concessions** shortcut.
-  - **Sign Out** action with instant session cleanup.
-  - Outside-click backdrop overlay for automatic dismissal.
-- **Dedicated User Profile & Preferences Page (`UserProfilePageView`):**
-  - **Live Profile Completion Score Meter:** Dynamic 0%–100% gradient progress bar with level badges (*Elite Cinephile 100%*, *Master Movie Buff 70%+*, *Active Enthusiast 40%+*).
-  - **Live Checklist:** Real-time breakdown of completed and missing fields with point values (`+15% Genres`, `+10% Formats`, `+10% Bio`).
-  - **Movie Preferences:** Interactive multi-select pill tags for **Favorite Genres**, **Preferred Formats** (*IMAX 3D, 4DX, Dolby Atmos, ScreenX*), and **Languages**.
-  - **Cinema Bio & Personal Details:** Custom bio, all-time favorite movie, date of birth, preferred city, and preset cinema avatar selector.
-  - Persisted to PostgreSQL `users` table via `PUT /api/auth/me`.
-
----
-
-### 🎟️ 6. "My Bookings" Dashboard & Ticket Cancellation Policy
-- **Full-Page Booking Dashboard (`MyBookingsPageView`):** Displays Active Passes and Past/Cancelled booking records.
-- **Printable Visual QR Code Passes:** Complete with unique booking ID, theatre auditorium, seat numbers, showtime, and snack receipts.
-- **Smart Cancellation Policy:**
-  - Bookings can be cancelled within the cancellation window (e.g. booked within 5 days, cancellable up to 4 days before showtime).
-  - Instant refund calculation and automatic seat status release back to "available" in PostgreSQL.
-
----
-
-### 💳 7. Simulated UPI QR Code Gateway & Stripe Checkout
-- **Instant UPI QR Code Generator:** Simulated UPI payment option for frictionless testing and verification with real-time countdown timer and QR code scan.
-- **Stripe Ready:** Full Stripe `PaymentIntent` integration with webhook support for card payments.
-
----
-
-### 🤖 8. CineBot AI Cinema Concierge (Google Gemini 3.1 Flash)
-- **Mood Recommender:** Suggests films and gourmet snack pairings based on mood (*Thrilled, Heartfelt, Comedy, Mind-Bending*).
-- **Conversational Cinema Assistant:** Answers cinema questions, cinema format queries (IMAX vs 4DX), and trivia.
-- **Resilient Fallback Engine:** Features curated fallback responses if offline.
-
----
-
-### 🎮 9. In-App Arcade Games & Discount Rewards
-- **Popcorn Catch:** Catch falling golden popcorn (+1) while avoiding red chillies.
-- **Dynamic Cinema Trivia:** Film quiz questions that shuffle and update dynamically.
-- **Unlockable Coupons:** Scoring 10+ points unlocks discount vouchers (**`CINE20`** for 20% off, **`FIRST50`** for 50% off).
-
----
-
-### 🍿 10. Gourmet Concessions & Seat Delivery
-- Order gourmet popcorn (*Caramel Crunch, Classic Butter*), snacks (*Cheesy Jalapeño Nachos*), and beverages (*Cold Brew, Zero-Sugar Cola*) delivered directly to your cinema seat.
-
----
-
-## 🏗️ System Architecture
+## 🏗️ Project Architecture
 
 ```
 Movie-Ticket-web-app/
-├── backend/                              # Express.js (MVC Pattern)
+├── .github/
+│   ├── workflows/ci.yml               # GitHub Actions CI build & verification
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md              # GitHub issue template for bugs
+│   │   └── feature_request.md         # GitHub issue template for features
+│   └── pull_request_template.md       # Pull request checklist
+│
+├── backend/                           # Express.js (MVC Pattern)
 │   ├── src/
 │   │   ├── config/
-│   │   │   ├── db.js                     # PostgreSQL Sequelize Connection & DDL
-│   │   │   └── database.js               # DB configuration
+│   │   │   ├── db.js                  # PostgreSQL Sequelize connection & test
+│   │   │   └── database.js            # Sequelize configuration
 │   │   ├── controllers/
-│   │   │   ├── authController.js         # JWT Auth, Register, Login, Profile Update
-│   │   │   ├── movieController.js        # Movie CRUD, Gemini AI Search, Sync
-│   │   │   ├── bookingController.js      # Booking Engine, Cancellation, My Bookings
-│   │   │   ├── paymentController.js      # Stripe & UPI QR Simulation
-│   │   │   ├── theatreController.js      # Theatres & Geolocation
-│   │   │   ├── showController.js         # Showtimes & Seat Maps
-│   │   │   └── aiController.js           # Gemini 3.1 Flash AI Concierge
-│   │   ├── models/                       # Sequelize Models (User, Movie, Booking, etc.)
-│   │   ├── routes/                       # Express Route Handlers
-│   │   ├── middleware/                   # JWT Auth Protect & Role Validation
-│   │   ├── services/                     # 2026 Movie Datasets & AI Services
-│   │   ├── utils/                        # JWT Sign/Verify Helpers
-│   │   ├── app.js                        # Express App Configuration
-│   │   ├── server.js                     # Server Bootstrap (Port 5000)
-│   │   └── seed.js                       # Database Seeding Script
-│   ├── .env.example
+│   │   │   ├── authController.js      # JWT Auth, Register, Login, Profile updates
+│   │   │   ├── movieController.js     # Movie CRUD, Gemini AI Search, Sync
+│   │   │   ├── bookingController.js   # Booking engine, Concurrency locking, Cancellation
+│   │   │   ├── paymentController.js   # Stripe & UPI QR simulation
+│   │   │   ├── theatreController.js   # Theatres & Geolocation
+│   │   │   ├── showController.js      # Showtimes & Seat Maps
+│   │   │   └── aiController.js        # Gemini 3.1 Flash AI Concierge
+│   │   ├── models/                    # Sequelize Models (User, Movie, Show, Seat, Booking, etc.)
+│   │   ├── routes/                    # Express REST route handlers
+│   │   ├── middleware/                # JWT Auth Protect & Role Validation
+│   │   ├── services/
+│   │   │   ├── movieData2026.js       # Curated 2026 Movie Dataset
+│   │   │   └── aiService.js           # Google Gemini API connector
+│   │   ├── scripts/
+│   │   │   ├── syncMoviesToDb.js      # Database movie & showtime synchronizer
+│   │   │   ├── generateAndRunSqlUpdates.js # Raw SQL updater for posters/trailers
+│   │   │   └── update_all_movies.sql  # Generated SQL update queries
+│   │   ├── utils/                     # JWT Sign/Verify helpers
+│   │   ├── app.js                     # Express app setup & middleware
+│   │   ├── server.js                  # Server bootstrap (Port 5000)
+│   │   └── seed.js                    # Database seeder
+│   ├── .env.example                   # Backend environment template
 │   └── package.json
 │
-├── frontend/                             # React 18 SPA (Vite + MVC)
+├── frontend/                          # React 18 SPA (Vite + MVC)
 │   ├── src/
-│   │   ├── components/                   # Reusable UI Components
-│   │   │   ├── Navbar.jsx                # Circular Avatar, Search & Dropdown
-│   │   │   ├── HeroBanner.jsx            # Dynamic 2026 Carousel
-│   │   │   ├── MovieCard.jsx             # Poster Card with Booking/Trailer Actions
-│   │   │   ├── BookingModal.jsx          # Seat Map (Front Classic -> Back Recliner)
-│   │   │   ├── MovieManagerModal.jsx     # Admin Movie CRUD & Gemini Search
-│   │   │   ├── AiAssistantModal.jsx      # CineBot AI Concierge
-│   │   │   ├── MiniGameModal.jsx         # Trivia Quiz & Popcorn Game
-│   │   │   ├── SnacksModal.jsx           # Gourmet Food Ordering
-│   │   │   ├── TicketsModal.jsx          # QR Code Cinema Pass
-│   │   │   ├── TrailerModal.jsx          # YouTube Trailer Player
-│   │   │   └── Footer.jsx                # Cinema Footer
-│   │   ├── views/                        # Page-Level Views
-│   │   │   ├── HomeView.jsx              # Main Movies Catalog & Sections
-│   │   │   ├── MovieDetailPageView.jsx   # Dedicated Movie Detail & Showtimes View
-│   │   │   ├── MyBookingsPageView.jsx    # Bookings Dashboard & Cancellation
-│   │   │   ├── UserProfilePageView.jsx   # Profile Edit & 0-100% Completeness Meter
-│   │   │   └── AuthModalView.jsx         # Login & Register Modal
-│   │   ├── models/                       # Client Domain Models (UserModel, MovieModel, etc.)
-│   │   ├── controllers/                  # Custom Controller Hooks (useMovie, useBooking, etc.)
-│   │   ├── services/api.js               # Axios Client with Local Fallbacks
-│   │   ├── index.css                     # Dark Glassmorphism Cinema Theme
-│   │   ├── App.jsx                       # Master Routing & State
-│   │   └── main.jsx                      # Entrypoint
-│   ├── vite.config.js
+│   │   ├── components/                # Reusable UI components
+│   │   │   ├── Navbar.jsx             # Circular avatar, live search & dropdown
+│   │   │   ├── HeroBanner.jsx         # 2026 dynamic carousel
+│   │   │   ├── MovieCard.jsx          # Poster card with booking/trailer actions
+│   │   │   ├── BookingModal.jsx       # Physical seat map (Classic → Recliner) + snacks
+│   │   │   ├── MovieManagerModal.jsx  # Admin movie CRUD & Gemini search
+│   │   │   ├── AiAssistantModal.jsx   # CineBot AI chat assistant
+│   │   │   ├── MiniGameModal.jsx      # Trivia quiz & Popcorn game
+│   │   │   ├── SnacksModal.jsx        # Gourmet food ordering
+│   │   │   ├── TicketsModal.jsx       # QR Code cinema pass
+│   │   │   ├── TrailerModal.jsx       # YouTube trailer modal
+│   │   │   └── Footer.jsx             # Cinema footer
+│   │   ├── views/                     # Page-level views
+│   │   │   ├── HomeView.jsx           # Main catalog & curated sections
+│   │   │   ├── MovieDetailPageView.jsx# Dedicated movie detail & showtimes
+│   │   │   ├── MyBookingsPageView.jsx # Bookings dashboard & cancellation
+│   │   │   ├── UserProfilePageView.jsx# Profile edit & 0-100% completeness meter
+│   │   │   └── AuthModalView.jsx      # Login & register modal
+│   │   ├── models/                    # Client domain models
+│   │   ├── controllers/               # Custom React controller hooks
+│   │   ├── services/
+│   │   │   └── api.js                 # Axios API client with rich offline fallbacks
+│   │   ├── utils/
+│   │   │   └── ticketPrinter.js       # Thermal receipt & pass HTML printer
+│   │   ├── index.css                  # Dark glassmorphism cinema design system
+│   │   ├── App.jsx                    # Application routing & view orchestrator
+│   │   └── main.jsx                   # Vite entrypoint
+│   ├── .env.example                   # Frontend environment template
+│   ├── vite.config.js                 # Vite proxy & configuration
 │   └── package.json
 │
-└── README.md
+├── package.json                       # Root developer orchestration scripts
+├── ARCHITECTURE.md                    # Deep-dive architecture & system design
+├── CONTRIBUTING.md                    # Open-source contribution guidelines
+├── SECURITY.md                        # Security policy & vulnerability reporting
+├── LICENSE                            # MIT License
+└── README.md                          # Main project guide
 ```
 
 ---
 
-## 🚀 Getting Started
+## ⚡ Quick Start
 
 ### Prerequisites
-- **Node.js** (v18 or higher)
-- **PostgreSQL 16+** (default port **`4000`** on this system)
+- [Node.js](https://nodejs.org/) (v18 or v20 LTS recommended)
+- [PostgreSQL](https://www.postgresql.org/) (v14 or higher; runs by default on port `4000` or `5432`)
+- [Git](https://git-scm.com/)
 
 ---
 
-### 🐘 1. Database Setup (pgAdmin / PostgreSQL)
+### 1. Clone the Repository
 
-1. Open **pgAdmin 4** or your PostgreSQL CLI.
-2. Create a new database named **`cineverse`**:
+```bash
+git clone https://github.com/Aman-00007/Movie-Ticket-web-app.git
+cd Movie-Ticket-web-app
+```
+
+---
+
+### 2. Install Dependencies
+
+You can install all dependencies for both backend and frontend using the root command:
+
+```bash
+npm run install:all
+```
+
+*(Or install separately inside `backend/` and `frontend/` with `npm install`)*.
+
+---
+
+### 3. Database Configuration
+
+1. Create a PostgreSQL database (via **pgAdmin** or `psql`):
    ```sql
    CREATE DATABASE cineverse;
    ```
-3. Configure `backend/.env`:
+
+2. Configure environment variables in `backend/.env`:
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+
+3. Update `backend/.env` with your PostgreSQL credentials:
    ```env
    PORT=5000
+   NODE_ENV=development
+   CLIENT_URL=http://localhost:5173
+
    DB_HOST=localhost
    DB_PORT=4000
    DB_USER=postgres
-   DB_PASSWORD=YOUR_PASSWORD
+   DB_PASSWORD=YOUR_POSTGRES_PASSWORD
    DB_NAME=cineverse
-   JWT_SECRET=cineverse_jwt_secret_key_2026
-   GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+
+   JWT_SECRET=cineverse_jwt_ultra_secret_key_2026_super_secure
+   JWT_EXPIRES_IN=7d
+
+   GEMINI_API_KEY=YOUR_GOOGLE_GEMINI_API_KEY
    ```
 
 ---
 
-### ⚙️ 2. Backend Setup
+### 4. Seed & Synchronize Database
+
+Run the database seeder to populate 2026 movies, theatres, sample shows, and food concessions:
 
 ```bash
-cd backend
+# Seed initial database records
+npm run seed:db
 
-# Install dependencies
-npm install
-
-# Seed movies, showtimes, seats, and concessions
-npm run seed
-
-# Start API server
-npm run dev
+# (Optional) Synchronize latest 2026 movies & showtimes
+npm run sync:movies
 ```
-
-> **API Base URL:** `http://localhost:5000`  
-> **Health Check:** `http://localhost:5000/health`
 
 ---
 
-### 💻 3. Frontend Setup
+### 5. Start the Application
 
-In a new terminal window:
+In two separate terminal windows (or tabs):
 
+#### Start Backend API Server:
 ```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start Vite dev server
-npm run dev
+npm run dev:backend
+# API running at: http://localhost:5000
+# Health check:  http://localhost:5000/health
 ```
 
-> **Frontend Web App:** `http://localhost:5173`
+#### Start Frontend Client:
+```bash
+npm run dev:frontend
+# Vite App running at: http://localhost:5173
+```
 
----
-
-## 📡 API Endpoints Reference
-
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| `GET` | `/health` | Server health check | Public |
-| **Auth** | | | |
-| `POST` | `/api/auth/register` | Register new user account | Public |
-| `POST` | `/api/auth/login` | Login and receive JWT token | Public |
-| `GET` | `/api/auth/me` | Get current logged-in user details | Protected |
-| `PUT` | `/api/auth/me` | Update user profile, genres, and preferences | Protected |
-| **Movies** | | | |
-| `GET` | `/api/movies` | Get all movies with genre/language filters | Public |
-| `GET` | `/api/movies/nowshowing` | Get currently showing movies | Public |
-| `GET` | `/api/movies/upcoming` | Get upcoming 2026 movies | Public |
-| `GET` | `/api/movies/search?q=` | Dynamic search query across movies | Public |
-| `GET` | `/api/movies/:id` | Get movie details by ID | Public |
-| `POST` | `/api/movies/ai-search` | Gemini AI search and fetch 2026 movie | Admin Only |
-| `POST` | `/api/movies/sync-2026` | Seed and synchronize 2026 movies | Admin Only |
-| `POST` | `/api/movies` | Add new movie to database | Admin Only |
-| `PUT` | `/api/movies/:id` | Update movie details, trailer, or poster | Admin Only |
-| `DELETE`| `/api/movies/:id` | Delete movie from database | Admin Only |
-| **Shows & Theatres** | | | |
-| `GET` | `/api/theatres` | Fetch theatres with city & distance filters | Public |
-| `GET` | `/api/shows/:showId/seats` | Get seat map & availability for a show | Public |
-| **Bookings & Payments** | | | |
-| `POST` | `/api/bookings` | Reserve seats and create booking | Protected |
-| `GET` | `/api/bookings/my` | Get all bookings for current user | Protected |
-| `POST` | `/api/bookings/:id/cancel` | Cancel booking within cancellation window | Protected |
-| `POST` | `/api/payments/create-intent` | Initialize payment (Stripe / UPI Simulation) | Protected |
-| `POST` | `/api/payments/confirm` | Confirm payment & book seats | Protected |
-| **Concessions & AI** | | | |
-| `GET` | `/api/beverages` | Get food & drink catalog | Public |
-| `POST` | `/api/ai/recommend` | Gemini AI movie recommendations | Public |
-| `POST` | `/api/ai/chat` | CineBot AI interactive chat assistant | Public |
+Visit **`http://localhost:5173`** in your browser!
 
 ---
 
 ## 🧪 Demo Credentials
 
+The platform includes pre-configured demo accounts for both customer and administrator access. You can also use the **1-Click Demo Login** button in the Sign In modal.
+
 | Role | Email | Password | Access Privileges |
 |---|---|---|---|
-| **User** | `user@cineverse.com` | `password123` | Book tickets, view profile, manage bookings, rate films |
-| **Admin** | `admin@cineverse.com` | `admin123` | Manage 2026 movies, Gemini AI movie search, update trailers/posters |
+| **VIP Cinephile (User)** | `user@cineverse.com` | `password123` | Book tickets, view profile, manage bookings, rate films, play arcade |
+| **Administrator** | `admin@cineverse.com` | `admin123` | Manage 2026 movies, Gemini AI movie search, update trailers/posters |
 
-*You can also click the **1-Click Demo Login** button directly in the Sign In modal.*
+---
+
+## 📡 REST API Reference
+
+### Health & System
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `GET` | `/health` | Server health & uptime check | Public |
+
+### Authentication (`/api/auth`)
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Register new user account | Public |
+| `POST` | `/api/auth/login` | Authenticate user & issue JWT | Public |
+| `GET` | `/api/auth/me` | Fetch logged-in user details | Protected (JWT) |
+| `PUT` | `/api/auth/me` | Update profile, preferences, genres, and city | Protected (JWT) |
+
+### Movies (`/api/movies`)
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `GET` | `/api/movies` | Fetch all movies with genre/language filters | Public |
+| `GET` | `/api/movies/nowshowing` | Fetch currently playing movies | Public |
+| `GET` | `/api/movies/upcoming` | Fetch upcoming 2026 releases | Public |
+| `GET` | `/api/movies/search?q=` | Live search across title, cast, genre, director | Public |
+| `GET` | `/api/movies/:id` | Fetch movie detail & shows by ID | Public |
+| `POST` | `/api/movies/ai-search` | Gemini AI search & metadata generator | Admin Only |
+| `POST` | `/api/movies/sync-2026` | Synchronize 2026 dataset into database | Admin Only |
+| `POST` | `/api/movies` | Create movie record | Admin Only |
+| `PUT` | `/api/movies/:id` | Update movie details, posters, trailers | Admin Only |
+| `DELETE`| `/api/movies/:id` | Remove movie from catalog | Admin Only |
+
+### Shows & Theatres (`/api/shows`, `/api/theatres`)
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `GET` | `/api/theatres` | Fetch theatres with city & distance filters | Public |
+| `GET` | `/api/shows/:showId/seats` | Fetch real-time seat availability & tiers | Public |
+| `GET` | `/api/shows/nearby` | Find shows near latitude/longitude coordinates | Public |
+
+### Bookings & Payments (`/api/bookings`, `/api/payments`)
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `POST` | `/api/bookings` | Reserve seats & create booking with concurrency lock | Protected (JWT) |
+| `GET` | `/api/bookings/my` | Retrieve booking history for active user | Protected (JWT) |
+| `POST` | `/api/bookings/:id/cancel` | Cancel booking within cancellation window | Protected (JWT) |
+| `POST` | `/api/payments/create-intent` | Initialize Stripe `PaymentIntent` / UPI simulation | Protected (JWT) |
+| `POST` | `/api/payments/confirm` | Finalize payment & lock seats | Protected (JWT) |
+
+### AI Concierge & Concessions (`/api/ai`, `/api/beverages`)
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| `POST` | `/api/ai/recommend` | Gemini AI movie recommendations | Public |
+| `POST` | `/api/ai/chat` | Conversational cinema assistant chat | Public |
+| `GET` | `/api/beverages` | Fetch gourmet food & drinks catalog | Public |
+
+---
+
+## 🖨️ Thermal Ticket Pass Printing Architecture
+
+The application includes an in-browser printing engine in [`frontend/src/utils/ticketPrinter.js`](frontend/src/utils/ticketPrinter.js):
+
+1. **Isolated Iframe Isolation:** Rather than executing `window.print()` across the whole document (which would distort layout), an invisible temporary iframe is dynamically injected into the DOM.
+2. **Thermal Receipt Styling:** Features a clean, high-contrast monospace receipt layout (`Courier New`/`monospace`) with dotted dividing rules, transaction details, and barcode headers.
+3. **QR Verification Code:** Renders a high-density QR code via `api.qrserver.com` encoding the booking reference, showtime, and theatre metadata.
+4. **Auto-Cleanup:** The temporary iframe is automatically destroyed from the DOM after the print dialog finishes or is dismissed.
+
+---
+
+## 🛡️ Security Best Practices
+
+- **Password Hashing:** Passwords hashed with `bcryptjs` (salt rounds: 12).
+- **JWT Authentication:** Strict authorization headers (`Bearer <token>`) with 7-day expiration.
+- **Role-Based Access Control:** Admin endpoints protected via `protect` and `adminOnly` middleware guards.
+- **SQL Injection Prevention:** Parameterized queries and ORM modeling via Sequelize.
+- **HTTP Security Headers:** Protected with `helmet` for secure HTTP headers.
+- **Rate Limiting:** Guarded against brute force via `express-rate-limit`.
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!  
+Please review the [CONTRIBUTING.md](CONTRIBUTING.md) guide before submitting a pull request.
 
 ---
 
 ## 📄 License
+
 This project is open-source and licensed under the [MIT License](LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**Aman**  
+- GitHub: [@Aman-00007](https://github.com/Aman-00007)  
+- Repository: [Movie-Ticket-web-app](https://github.com/Aman-00007/Movie-Ticket-web-app)

@@ -1,0 +1,44 @@
+name: CineVerse CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    name: Build & Verify
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [ 18.x, 20.x ]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: |
+            backend/package.json
+            frontend/package.json
+
+      - name: Verify Backend Dependencies & Syntax
+        run: |
+          cd backend
+          npm install
+          node -c src/server.js
+          node -c src/app.js
+          node -c src/scripts/syncMoviesToDb.js
+          node -c src/scripts/generateAndRunSqlUpdates.js
+
+      - name: Build Frontend Production Bundle
+        run: |
+          cd frontend
+          npm install
+          npm run build

@@ -1,0 +1,36 @@
+{
+  "name": "cineverse-movie-ticket-platform",
+  "version": "1.0.0",
+  "description": "CineVerse — Next-Gen Cinema Experience & 2026 Movie Ticket Booking Platform",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "seed:db": "npm run seed --prefix backend",
+    "sync:movies": "npm run sync:movies --prefix backend",
+    "sql:update": "npm run sql:update --prefix backend"
+  },
+  "keywords": [
+    "movie-tickets",
+    "cinema-booking",
+    "react18",
+    "vite",
+    "express",
+    "postgresql",
+    "sequelize",
+    "gemini-ai",
+    "jwt",
+    "mvc"
+  ],
+  "author": "Aman (https://github.com/Aman-00007)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aman-00007/Movie-Ticket-web-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Aman-00007/Movie-Ticket-web-app/issues"
+  },
+  "homepage": "https://github.com/Aman-00007/Movie-Ticket-web-app#readme"
+}

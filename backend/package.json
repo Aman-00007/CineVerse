@@ -8,6 +8,8 @@
     "start": "node src/server.js",
     "seed": "node src/seed.js",
     "db:seed": "node src/seed.js",
+    "sync:movies": "node src/scripts/syncMoviesToDb.js",
+    "sql:update": "node src/scripts/generateAndRunSqlUpdates.js",
     "db:migrate": "npx sequelize-cli db:migrate"
   },
   "keywords": [

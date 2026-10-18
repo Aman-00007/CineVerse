@@ -1,84 +1,71 @@
 # 🎬 CineVerse — Full-Stack Movie Ticket Booking Platform
-> Complete System Architecture & Developer Guide
+> **Complete System Architecture & Technical Specifications**
 
 ---
 
-## 📁 Project Structure
+## 🏛️ Architectural Overview
+
+CineVerse is architected following the **Model-View-Controller (MVC)** architectural pattern across both the frontend React client and the backend Node.js / Express API service, with PostgreSQL providing ACID-compliant relational persistence.
 
 ```
-CineVerse/
-├── frontend/                          # React.js Application (Vite)
-│   ├── public/assets/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Navbar/
-│   │   │   ├── HeroBanner/
-│   │   │   ├── MovieCard/
-│   │   │   ├── SeatSelector/
-│   │   │   ├── BeverageShop/
-│   │   │   ├── AIAssistant/           # AI chat widget (Gemini)
-│   │   │   ├── MiniGame/              # Trivia, Memory, Spin-to-Win
-│   │   │   ├── NotificationPopup/
-│   │   │   ├── PaymentForm/           # Stripe Elements
-│   │   │   └── LocationPicker/        # Nearby theatres map
-│   │   ├── pages/
-│   │   │   ├── Home/
-│   │   │   ├── Movies/
-│   │   │   ├── MovieDetail/
-│   │   │   ├── Booking/
-│   │   │   ├── Checkout/
-│   │   │   ├── Confirmation/
-│   │   │   ├── Profile/
-│   │   │   └── Auth/
-│   │   ├── store/                     # Redux Toolkit
-│   │   │   ├── slices/
-│   │   │   │   ├── authSlice.js
-│   │   │   │   ├── movieSlice.js
-│   │   │   │   ├── bookingSlice.js
-│   │   │   │   └── uiSlice.js
-│   │   │   └── store.js
-│   │   ├── services/                  # Axios API service layer
-│   │   │   ├── api.js
-│   │   │   ├── authService.js
-│   │   │   ├── movieService.js
-│   │   │   ├── bookingService.js
-│   │   │   ├── paymentService.js
-│   │   │   └── aiService.js
-│   │   ├── hooks/
-│   │   ├── utils/
-│   │   ├── constants/
-│   │   ├── styles/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env
-│   ├── vite.config.js
-│   └── package.json
+   ┌─────────────────────────────────────────────────────────────┐
+   │                     REACT 18 FRONTEND                       │
+   │  ┌─────────────────┐   ┌─────────────────┐   ┌────────────┐ │
+   │  │  Domain Models  │◄──┤ Controller Hooks│◄──┤ Page Views │ │
+   │  │ (Data Contract) │   │ (State & Logic) │   │& Components│ │
+   │  └─────────────────┘   └────────┬────────┘   └────────────┘ │
+   └─────────────────────────────────┼───────────────────────────┘
+                                     │ JSON / REST
+                                     ▼
+   ┌─────────────────────────────────────────────────────────────┐
+   │                    EXPRESS.JS BACKEND                       │
+   │  ┌─────────────────┐   ┌─────────────────┐   ┌────────────┐ │
+   │  │   Middlewares   │──►│   Controllers   │──►│  Sequelize │ │
+   │  │ (Auth/RBA/Rate) │   │ (Business Logic)│   │   Models   │ │
+   │  └─────────────────┘   └────────┬────────┘   └──────┬─────┘ │
+   └─────────────────────────────────┼───────────────────┼───────┘
+                                     │                   │
+                                     ▼                   ▼
+                      ┌──────────────────────┐    ┌──────────────┐
+                      │ Google Gemini 3.1 AI │    │  PostgreSQL  │
+                      │  (Concierge & Sync)  │    │ (Port 4000)  │
+                      └──────────────────────┘    └──────────────┘
+```
+
+---
+
+## 📁 Repository Directory Structure
+
+```
+Movie-Ticket-web-app/
+├── .github/
+│   ├── workflows/ci.yml               # Automated CI Build (Node 18 & 20)
+│   ├── ISSUE_TEMPLATE/                # GitHub Issue Templates
+│   └── pull_request_template.md       # Standard PR Checklist
 │
-├── backend/                           # Node.js + Express (MVC)
+├── backend/                           # Express.js (MVC Pattern)
 │   ├── src/
 │   │   ├── config/
-│   │   │   ├── database.js            # PostgreSQL via Sequelize
-│   │   │   ├── stripe.js
-│   │   │   └── gemini.js
-│   │   ├── models/                    # M — Model layer
-│   │   │   ├── User.js
-│   │   │   ├── Movie.js
-│   │   │   ├── Theatre.js
-│   │   │   ├── Show.js
-│   │   │   ├── Seat.js
-│   │   │   ├── Booking.js
-│   │   │   ├── Beverage.js
-│   │   │   └── index.js
-│   │   ├── controllers/               # C — Controller layer
-│   │   │   ├── authController.js
-│   │   │   ├── movieController.js
-│   │   │   ├── theatreController.js
-│   │   │   ├── showController.js
-│   │   │   ├── bookingController.js
-│   │   │   ├── paymentController.js
-│   │   │   ├── beverageController.js
-│   │   │   └── aiController.js
-│   │   ├── routes/                    # V — View/Route layer (REST)
+│   │   │   ├── db.js                  # PostgreSQL connection verification
+│   │   │   └── database.js            # Sequelize connection pool configuration
+│   │   ├── controllers/
+│   │   │   ├── authController.js      # JWT registration, login, and profile updates
+│   │   │   ├── movieController.js     # Movie CRUD, Gemini AI Search & 2026 sync
+│   │   │   ├── bookingController.js   # Seat locking, transactional booking, cancellations
+│   │   │   ├── paymentController.js   # Stripe PaymentIntents & UPI simulation
+│   │   │   ├── theatreController.js   # Theatres & distance filtering
+│   │   │   ├── showController.js      # Show schedules & tiered seat maps
+│   │   │   └── aiController.js        # Google Gemini 3.1 Flash AI assistant
+│   │   ├── models/                    # Sequelize ORM Relational Models
+│   │   │   ├── User.js                # Customer & Admin accounts with hashed passwords
+│   │   │   ├── Movie.js               # Movies, status, ratings, posters, and trailers
+│   │   │   ├── Theatre.js             # Cinema locations and amenities
+│   │   │   ├── Show.js                # Showtimes, screen numbers, and base pricing
+│   │   │   ├── Seat.js                # Seat maps, tiers (Classic/Executive/Recliner), status
+│   │   │   ├── Booking.js             # Booking records, QR codes, total amounts
+│   │   │   ├── Beverage.js            # Gourmet snacks & concessions catalog
+│   │   │   └── index.js               # Associations, foreign keys, and cascading rules
+│   │   ├── routes/                    # RESTful Express route dispatchers
 │   │   │   ├── auth.routes.js
 │   │   │   ├── movie.routes.js
 │   │   │   ├── theatre.routes.js
@@ -88,294 +75,179 @@ CineVerse/
 │   │   │   ├── beverage.routes.js
 │   │   │   └── ai.routes.js
 │   │   ├── middleware/
-│   │   │   ├── auth.middleware.js     # JWT verification
-│   │   │   ├── validate.middleware.js # Joi validation
-│   │   │   ├── errorHandler.js
-│   │   │   └── rateLimiter.js
+│   │   │   ├── auth.middleware.js     # JWT token validation & admin role guard
+│   │   │   ├── validate.middleware.js # Request payload validation schemas
+│   │   │   ├── errorHandler.js        # Global error boundary
+│   │   │   └── rateLimiter.js         # Express rate limiters
 │   │   ├── services/
-│   │   │   ├── emailService.js
-│   │   │   ├── stripeService.js
-│   │   │   └── geminiService.js
-│   │   ├── utils/
-│   │   │   ├── jwt.js
-│   │   │   └── helpers.js
-│   │   └── app.js
-│   ├── migrations/
-│   ├── seeders/
-│   ├── .env
+│   │   │   ├── movieData2026.js       # Curated 2026 Blockbusters master dataset
+│   │   │   └── aiService.js           # Gemini API integration service
+│   │   ├── scripts/
+│   │   │   ├── syncMoviesToDb.js      # Automatic database synchronizer
+│   │   │   ├── generateAndRunSqlUpdates.js # Raw SQL generator & executor
+│   │   │   └── update_all_movies.sql  # Executable batch SQL update script
+│   │   ├── utils/                     # JWT signing and verification helpers
+│   │   ├── app.js                     # Express application definition
+│   │   ├── server.js                  # Entry point bootstrap (Port 5000)
+│   │   └── seed.js                    # Database seeder
+│   ├── .env.example
 │   └── package.json
 │
-├── ARCHITECTURE.md                   ← You are here
-└── README.md
+├── frontend/                          # React 18 Application (Vite + MVC)
+│   ├── src/
+│   │   ├── components/                # Reusable presentation components
+│   │   │   ├── Navbar.jsx             # Circular avatar, live search & navigation dropdown
+│   │   │   ├── HeroBanner.jsx         # 2026 dynamic poster carousel
+│   │   │   ├── MovieCard.jsx          # Interactive poster card with release actions
+│   │   │   ├── BookingModal.jsx       # Physical seating layout, snack add-ons, price breakdown
+│   │   │   ├── MovieManagerModal.jsx  # Admin movie management & Gemini AI search
+│   │   │   ├── AiAssistantModal.jsx   # CineBot AI cinema concierge
+│   │   │   ├── MiniGameModal.jsx      # Trivia quiz & Popcorn Catcher arcade
+│   │   │   ├── SnacksModal.jsx        # Concessions ordering modal
+│   │   │   ├── TicketsModal.jsx       # Visual cinema admission pass
+│   │   │   ├── TrailerModal.jsx       # Embedded YouTube trailer player
+│   │   │   └── Footer.jsx             # Cinema footer with quick links
+│   │   ├── views/                     # Page views
+│   │   │   ├── HomeView.jsx           # Master catalog & category views
+│   │   │   ├── MovieDetailPageView.jsx# Dedicated movie detail, trailer & show selector
+│   │   │   ├── MyBookingsPageView.jsx # Dashboard for active & past bookings
+│   │   │   ├── UserProfilePageView.jsx# 0-100% profile score meter & preference tags
+│   │   │   └── AuthModalView.jsx      # Tabbed Login / Registration with 1-Click Demo
+│   │   ├── models/                    # Frontend domain contracts
+│   │   │   ├── MovieModel.js
+│   │   │   ├── UserModel.js
+│   │   │   └── BookingModel.js
+│   │   ├── controllers/               # Custom React hook controllers
+│   │   │   ├── useMovieController.js
+│   │   │   └── useBookingController.js
+│   │   ├── services/
+│   │   │   └── api.js                 # Axios API client with resilient offline fallbacks
+│   │   ├── utils/
+│   │   │   └── ticketPrinter.js       # Thermal-receipt & admission pass print utility
+│   │   ├── index.css                  # Dark glassmorphism cinema design tokens
+│   │   ├── App.jsx                    # Application routing & state coordinator
+│   │   └── main.jsx                   # React DOM entry point
+│   ├── .env.example
+│   ├── vite.config.js                 # Proxy config ('/api' -> 'http://localhost:5000')
+│   └── package.json
+│
+├── package.json                       # Root developer orchestration scripts
+├── ARCHITECTURE.md                    # System architecture documentation
+├── CONTRIBUTING.md                    # Contribution guidelines
+├── SECURITY.md                        # Security policy
+├── LICENSE                            # MIT License
+└── README.md                          # Main project guide
 ```
 
 ---
 
-## 🗄️ Database Schema (PostgreSQL)
+## 🗄️ Relational Database Schema & Data Models
+
+All models are managed via **Sequelize ORM** mapped to **PostgreSQL**:
 
 ```
-users            movies           theatres
-─────────        ──────────       ─────────
-id (PK)          id (PK)          id (PK)
-name             title            name
-email            description      address
-password_hash    genre            city
-phone            language         latitude
-avatar_url       rating           longitude
-city             duration_min     amenities_json
-created_at       release_date     created_at
-                 poster_url
-                 trailer_url      shows
-                 cast_json        ─────────
-                 created_at       id (PK)
-                                  movie_id (FK)
-seats                             theatre_id (FK)
-─────────                         show_time
-id (PK)                           show_date
-theatre_id (FK)                   format (2D/3D/IMAX)
-row_label                         base_price
-seat_number                       available_seats
-seat_type                         created_at
-(normal/premium/vip)
-
-bookings         beverages
-─────────        ──────────
-id (PK)          id (PK)
-user_id (FK)     name
-show_id (FK)     description
-booking_code     price
-seats_json       category
-beverages_json   image_url
-total_amount     is_available
-payment_status
-stripe_pi_id
-status
-created_at
-```
-
----
-
-## 🔌 REST API Endpoints
-
-### Auth — `/api/auth`
-| Method | Path       | What it does             | JWT? |
-|--------|-----------|--------------------------|------|
-| POST   | /register  | Create new account        | ❌   |
-| POST   | /login     | Login → returns token     | ❌   |
-| GET    | /me        | Get my profile            | ✅   |
-| PUT    | /me        | Update profile            | ✅   |
-
-### Movies — `/api/movies`
-| Method | Path            | What it does              | JWT? |
-|--------|----------------|---------------------------|------|
-| GET    | /               | All movies with pagination | ❌   |
-| GET    | /nowshowing     | Currently playing         | ❌   |
-| GET    | /upcoming       | Coming soon               | ❌   |
-| GET    | /search?q=      | Full-text search          | ❌   |
-| GET    | /:id            | Movie detail + showtimes  | ❌   |
-
-### Shows — `/api/shows`
-| Method | Path                      | What it does              | JWT? |
-|--------|--------------------------|---------------------------|------|
-| GET    | /:showId/seats            | Seat availability map     | ❌   |
-| GET    | /nearby?lat=&lng=&radius= | Shows near user location  | ❌   |
-
-### Bookings — `/api/bookings`
-| Method | Path  | What it does              | JWT? |
-|--------|------|---------------------------|------|
-| POST   | /     | Hold seats & create booking | ✅  |
-| GET    | /my   | My booking history         | ✅  |
-| GET    | /:id  | Single booking detail      | ✅  |
-| DELETE | /:id  | Cancel booking             | ✅  |
-
-### Payments — `/api/payments`
-| Method | Path            | What it does                  | JWT?     |
-|--------|----------------|-------------------------------|----------|
-| POST   | /create-intent  | Create Stripe PaymentIntent   | ✅       |
-| POST   | /confirm        | Confirm payment & book        | ✅       |
-| POST   | /webhook        | Stripe async events handler   | ❌(Stripe)|
-
-### Beverages — `/api/beverages`
-| Method | Path        | What it does          | JWT? |
-|--------|------------|-----------------------|------|
-| GET    | /           | All beverages          | ❌   |
-| GET    | /categories | Beverage categories   | ❌   |
-
-### AI — `/api/ai`
-| Method | Path        | What it does                    | JWT? |
-|--------|------------|--------------------------------|------|
-| POST   | /recommend  | AI movie recommendation        | ✅   |
-| POST   | /chat       | Free-form AI chat              | ✅   |
-
----
-
-## 🔄 Data Flow
-
-```
-Browser (React)
-    │
-    │  User clicks "Book Now"
-    ▼
-Redux Action dispatched
-    │
-    ▼
-Axios service call → POST /api/bookings
-    │
-    ▼
-Express Router → auth middleware → bookingController
-    │
-    ▼
-Sequelize ORM → PostgreSQL
-    │
-    ▼
-Response JSON ← back through the chain
-    │
-    ▼
-Redux store updated (bookingSlice)
-    │
-    ▼
-React re-renders Booking Confirmation UI
+ ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
+ │    users     │         │   theatres   │         │    movies    │
+ ├──────────────┤         ├──────────────┤         ├──────────────┤
+ │ id (PK)      │         │ id (PK)      │         │ id (PK)      │
+ │ name         │         │ name         │         │ title        │
+ │ email        │         │ address      │         │ description  │
+ │ password_hash│         │ city         │         │ genre (arr)  │
+ │ role         │         │ latitude     │         │ language(arr)│
+ │ city         │         │ longitude    │         │ rating       │
+ │ preferences  │         │ amenities    │         │ status       │
+ └──────┬───────┘         └──────┬───────┘         │ release_date │
+        │                        │                 │ poster_url   │
+        │                        │                 │ trailer_url  │
+        │                        │                 └──────┬───────┘
+        │                 ┌──────┴───────┐                │
+        │                 │    shows     │◄───────────────┘
+        │                 ├──────────────┤
+        │                 │ id (PK)      │
+        │                 │ movie_id(FK) │
+        │                 │theatre_id(FK)│
+        │                 │ show_date    │
+        │                 │ show_time    │
+        │                 │ format       │
+        │                 │ base_price   │
+        │                 └──────┬───────┘
+        │                        │
+        │       ┌────────────────┼────────────────┐
+        │       │                                 │
+        ▼       ▼                                 ▼
+ ┌──────────────┐                          ┌──────────────┐
+ │   bookings   │                          │    seats     │
+ ├──────────────┤                          ├──────────────┤
+ │ id (PK)      │                          │ id (PK)      │
+ │ user_id (FK) │                          │ show_id (FK) │
+ │ show_id (FK) │                          │ row_label    │
+ │ booking_code │                          │ seat_number  │
+ │ seats (json) │                          │ seat_type    │
+ │ snacks (json)│                          │ price_mult   │
+ │ total_amount │                          │ status       │
+ │ payment_stat │                          └──────────────┘
+ └──────────────┘
 ```
 
 ---
 
-## 💳 Stripe Payment Flow
+## 💺 Seating Layout & Concurrency Control
 
-```
-1. User selects seats + beverages
-2. Clicks "Proceed to Pay"
-3. Frontend: POST /api/payments/create-intent  → { client_secret }
-4. Stripe Elements renders payment form
-5. User enters card details (test: 4242 4242 4242 4242)
-6. Stripe SDK confirms payment client-side
-7. Frontend: POST /api/payments/confirm → booking finalized
-8. Stripe Webhook fires → backend updates DB
-9. Email confirmation sent via Nodemailer
-```
+### Tiered Physical Cinema Seating
+- **Screen:** Curved ultra-wide screen positioned at the front.
+- **Classic Tier (1.0x Base):** Rows A – C (₹250).
+- **Executive Tier (1.4x Base):** Rows D – F (₹350).
+- **Royal Recliner Lounge (1.8x Base):** Rows G – H (₹450).
 
----
-
-## 🤖 AI Assistant Flow (Gemini)
-
-```
-1. User types "recommend a thriller for date night"
-2. Frontend: POST /api/ai/recommend  { query, userPrefs }
-3. Backend builds prompt: movie catalog + user history + query
-4. Google Gemini API processes → returns recommendations
-5. Backend formats response + fetches movie details from DB
-6. Frontend renders chat bubble with movie cards + reasons
-```
+### Concurrency & Double-Booking Prevention
+When a customer selects seats and proceeds to booking:
+1. A PostgreSQL transaction (`sequelize.transaction()`) is initiated.
+2. Target seats are queried using `SELECT ... FOR UPDATE` (or row-level locking) to verify they are currently `'available'`.
+3. If any seat is locked or reserved by another transaction, the transaction rolls back immediately with HTTP `409 Conflict`.
+4. If all seats are available, their status transitions to `'booked'`, and the booking reference is committed.
 
 ---
 
-## 🎮 Mini Games
+## 🖨️ Thermal Ticket Pass Printing Architecture
 
-- **Movie Trivia** — Questions from Open Trivia DB API, win discount points
-- **Memory Cards** — Match movie poster pairs, timed challenge
-- **Lucky Spin** — Spin wheel for 5%–20% discount coupon on next booking
+The application includes an in-browser printing engine in [`frontend/src/utils/ticketPrinter.js`](file:///c:/D%20new/Movie%20Ticket/frontend/src/utils/ticketPrinter.js):
 
----
-
-## 🌍 Location Feature
-
-```
-1. User allows browser geolocation
-2. Browser Geolocation API → { latitude, longitude }
-3. Frontend: GET /api/shows/nearby?lat=X&lng=Y&radius=20
-4. Backend uses Haversine formula to filter theatres
-5. Frontend renders Leaflet.js map with theatre markers
-6. User clicks marker → sees available shows
-```
+1. **Isolated Iframe Isolation:** Rather than executing `window.print()` across the whole document (which would distort layout), an invisible temporary iframe is dynamically injected into the DOM.
+2. **Thermal Receipt Styling:** Features a clean, high-contrast monospace receipt layout (`Courier New`/`monospace`) with dotted dividing rules, transaction details, and barcode headers.
+3. **QR Verification Code:** Renders a high-density QR code via `api.qrserver.com` encoding the booking reference, showtime, and theatre metadata.
+4. **Auto-Cleanup:** The temporary iframe is automatically destroyed from the DOM after the print dialog finishes or is dismissed.
 
 ---
 
-## 🔔 Notification System
+## 🤖 Google Gemini 3.1 Flash AI Integration
 
-Notifications fire at:
-- Seat hold expiry warning (9 min after selection)
-- Payment success / failure
-- AI recommendation ready
-- Booking cancellation confirmation
-
----
-
-## 🔐 Security Layers
-
-| Layer       | Implementation                         |
-|------------|----------------------------------------|
-| Auth        | JWT in Authorization header            |
-| Passwords   | Bcrypt (salt rounds: 12)              |
-| HTTP        | Helmet.js security headers            |
-| Rate limit  | 100 req/15min on auth routes          |
-| Validation  | Joi schemas on all POST/PUT bodies    |
-| CORS        | Whitelisted to VITE_CLIENT_URL only   |
-| Webhooks    | Stripe signature verification         |
+1. **AI Movie Discovery (`POST /api/movies/ai-search`):** Administrators can input any upcoming movie title. The Gemini API generates structured movie metadata:
+   - Official release date, runtime, and certification.
+   - Verified cast members and character roles.
+   - Comprehensive synopsis and thematic tags.
+   - Verified poster image and YouTube trailer embed URLs.
+2. **CineBot Cinema Concierge (`POST /api/ai/chat` & `/recommend`):**
+   - Natural language cinema chat assistant.
+   - Mood-based film pairings with artisanal snacks.
+   - Technical format guidance (e.g. IMAX 3D with 12-channel audio vs 4DX motion sensory).
+   - Resilient local fallback engine if offline or lacking API keys.
 
 ---
 
-## 🛠️ Full Tech Stack
+## 💳 Payment Gateway Architecture
 
-| Layer         | Tech                                    |
-|---------------|-----------------------------------------|
-| Frontend      | React 18 + Vite + Redux Toolkit         |
-| Routing       | React Router v6                         |
-| Styling       | Vanilla CSS + CSS Modules               |
-| HTTP Client   | Axios                                   |
-| Backend       | Node.js 18 + Express.js (MVC pattern)  |
-| ORM           | Sequelize v6                            |
-| Database      | PostgreSQL 14+                          |
-| Auth          | JWT + bcrypt                            |
-| Payments      | Stripe API (test mode)                  |
-| AI            | Google Gemini 3.1 Flash                 |
-| Maps          | Leaflet.js + OpenStreetMap              |
-| Email         | Nodemailer                              |
-| Notifications | React Hot Toast                         |
-| Validation    | Joi                                     |
-| Security      | Helmet, express-rate-limit, CORS        |
+- **Instant Simulated UPI QR:** Generates a real-time QR code with a dynamic countdown timer for frictionless developer and customer testing.
+- **Stripe `PaymentIntent`:** Complete integration utilizing `client_secret` confirmation on the client and asynchronous webhook verification on the backend.
 
 ---
 
-## 🚀 Quick Start
+## 🔐 Security Specifications
 
-### Prerequisites
-- Node.js >= 18
-- PostgreSQL >= 14
-- Stripe account (free test mode)
-- Google AI Studio API key (free)
-
-### Backend Setup
-```bash
-cd backend
-npm install
-cp .env.example .env          # Add your keys
-npm run db:migrate            # Create tables
-npm run db:seed               # Seed movies/theatres
-npm run dev                   # http://localhost:5000
-```
-
-### Frontend Setup
-```bash
-cd frontend
-npm install
-cp .env.example .env          # Add your keys
-npm run dev                   # http://localhost:5173
-```
-
-### Required Environment Variables
-
-**backend/.env**
-```
-PORT=5000
-DATABASE_URL=postgresql://user:pass@localhost:5432/cineverse
-JWT_SECRET=your-super-secret-256bit-key
-STRIPE_SECRET_KEY=sk_test_...
-STRIPE_WEBHOOK_SECRET=whsec_...
-GEMINI_API_KEY=AIza...
-CLIENT_URL=http://localhost:5173
-```
-
-**frontend/.env**
-```
-VITE_API_URL=http://localhost:5000/api
-VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
-```
+| Mechanism | Implementation Details |
+|---|---|
+| **Password Security** | Passwords hashed using `bcryptjs` with salt round factor of 12. |
+| **Authentication** | Stateless JWT tokens containing `id` and `role`, signed with HMAC SHA-256 and configured with 7-day expiration. |
+| **Authorization** | `protect` middleware ensures valid token; `adminOnly` validates administrator privilege. |
+| **HTTP Security** | `helmet` configured for security headers, XSS filtering, and clickjacking protection. |
+| **Rate Limiting** | `express-rate-limit` limits sensitive endpoints (auth & payments) to 100 requests per 15 minutes. |
+| **Data Sanitization** | `express-validator` and `joi` validate incoming payload formats. |
