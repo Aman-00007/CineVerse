@@ -189,6 +189,7 @@ export function App() {
           initialOptions={bookingCtrl.initialBookingOptions}
           beverages={bookingCtrl.beverages}
           user={authCtrl.user}
+          userBookings={bookingCtrl.bookings}
           onClose={bookingCtrl.closeBooking}
           onBookingComplete={bookingCtrl.handleBookingComplete}
           onRequireAuth={authCtrl.openAuthModal}

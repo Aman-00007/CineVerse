@@ -950,7 +950,7 @@ export const MovieDetailPageView = ({
                 lineHeight: 1.5,
               }}
             >
-              🔒 100% Verified Bookings. Instant m-Ticket delivered via SMS & QR pass. Powered by Stripe Gateway.
+              🔒 100% Verified Bookings. Instant m-Ticket delivered via SMS & QR pass. Secure 256-Bit Encrypted Payments.
             </div>
           </div>
         </div>

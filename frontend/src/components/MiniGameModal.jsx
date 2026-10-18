@@ -674,7 +674,7 @@ export const MiniGameModal = ({ onClose, onClaimReward, movies = [] }) => {
                   maxWidth: 360,
                   margin: '0 auto 20px',
                 }}>
-                  🎉 Use code <strong>FIRST50</strong> for 50% discount on your first booking!
+                  🎉 Use code <strong>FIRST50</strong> for 50% off on your 1st booking, or <strong>CINE20</strong> / <strong>WEEKEND25</strong> for instant savings!
                 </div>
                 <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
                   <button onClick={restartTrivia} className="btn btn-secondary">

@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { XIcon, CheckIcon, MapPinIcon, PopcornIcon, TicketIcon } from './Icons';
 import { api, getPaymentQrCodeUrl, QR_API_BASE } from '../services/api';
 import { getMovieBookingAvailability } from '../models';
+import { printTicketPass } from '../utils/ticketPrinter';
 
 export const BookingModal = ({
   movie,
@@ -11,6 +12,7 @@ export const BookingModal = ({
   onClose,
   onBookingComplete,
   user,
+  userBookings = [],
 }) => {
   const availability = getMovieBookingAvailability(movie);
   const isAdvance = availability.type === 'ADVANCE_BOOKING';
@@ -125,7 +127,176 @@ export const BookingModal = ({
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [snackCart, setSnackCart] = useState({});
   const [promoCode, setPromoCode] = useState('');
-  const [discount, setDiscount] = useState(0);
+  const [appliedOffer, setAppliedOffer] = useState(null);
+  const [promoFeedback, setPromoFeedback] = useState(null);
+  const modalContainerRef = useRef(null);
+
+  // Scroll to top of modal container whenever step changes so payment/summary is immediately visible
+  useEffect(() => {
+    if (modalContainerRef.current) {
+      modalContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [step]);
+
+  // Check if current user has any previous genuine confirmed bookings
+  const hasPriorBookings = Boolean(
+    (Array.isArray(userBookings) && userBookings.some((b) => b && b.status !== 'cancelled' && !b.is_demo)) ||
+    (() => {
+      try {
+        const key = user?.id
+          ? `cineverse_bookings_${user.id}`
+          : user?.email
+          ? `cineverse_bookings_${user.email.replace(/[^a-zA-Z0-9]/g, '_')}`
+          : 'cineverse_bookings_guest';
+        const saved = localStorage.getItem(key);
+        if (!saved) return false;
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.some((b) => b && b.status !== 'cancelled' && !b.is_demo);
+      } catch {
+        return false;
+      }
+    })()
+  );
+
+  // Master catalog of CineVerse offers for different user categories
+  const ALL_OFFERS = [
+    {
+      code: 'FIRST50',
+      title: 'First Booking Special',
+      badge: '✨ NEW CINEPHILE',
+      tagColor: '#ffd700',
+      discountPercent: 50,
+      maxDiscount: 250,
+      type: 'percent',
+      firstBookingOnly: true,
+      description: '50% OFF up to ₹250 on your very first movie ticket booking with CineVerse!',
+      conditionText: 'Valid exclusively on your 1st ticket booking per account.',
+    },
+    {
+      code: 'CINE20',
+      title: 'CineVerse Premiere Discount',
+      badge: '🌟 ALL USERS',
+      tagColor: '#06b6d4',
+      discountPercent: 20,
+      type: 'percent',
+      description: 'Instant 20% OFF on movie tickets for all cinema lovers with no seat limit!',
+      conditionText: 'Valid on all movies & showtimes.',
+    },
+    {
+      code: 'WEEKEND25',
+      title: 'Weekend Blockbuster Bonanza',
+      badge: '🔥 WEEKEND & GROUPS',
+      tagColor: '#f97316',
+      discountPercent: 25,
+      maxDiscount: 300,
+      type: 'percent',
+      description: '25% OFF on weekend showtimes (Fri-Sun) or when booking 2 or more tickets!',
+      conditionText: 'Requires at least 2 seats or weekend showtime.',
+    },
+    {
+      code: 'STUDENT30',
+      title: 'Student Cinephile Pass',
+      badge: '🎓 STUDENT SPECIAL',
+      tagColor: '#8b5cf6',
+      discountPercent: 30,
+      maxDiscount: 200,
+      type: 'percent',
+      description: 'Special 30% OFF discount for college students, youth & film buffs!',
+      conditionText: 'Valid for student cinephiles.',
+    },
+    {
+      code: 'GROUP100',
+      title: 'Squad & Family Pass',
+      badge: '👥 2+ SEATS',
+      tagColor: '#10b981',
+      discountFlat: 100,
+      type: 'flat',
+      description: 'Flat ₹100 instant cash discount when booking with friends or family (2+ seats)!',
+      conditionText: 'Requires a minimum of 2 seats selected.',
+    },
+    {
+      code: 'VIP50',
+      title: 'Royal Recliner & VIP Pass',
+      badge: '👑 VIP / RECLINER',
+      tagColor: '#ec4899',
+      discountFlat: 150,
+      type: 'flat',
+      description: 'Flat ₹150 OFF when upgrading to VIP Prime or Royal Recliner luxury seats!',
+      conditionText: 'Valid when booking VIP (F, G, H) or Recliner (I, J) tiers.',
+    },
+    {
+      code: 'SNACKCOMBO',
+      title: 'Popcorn & Movie Combo Saver',
+      badge: '🍿 SNACKS COMBO',
+      tagColor: '#eab308',
+      discountPercent: 15,
+      type: 'percent_total',
+      description: '15% OFF total order (tickets + concessions) when adding cinema snacks!',
+      conditionText: 'Requires at least 1 snack or drink in your order.',
+    },
+  ];
+
+  // Helper to evaluate eligibility of an offer based on user status and cart
+  const checkOfferEligibility = (offer) => {
+    if (offer.code === 'FIRST50') {
+      if (hasPriorBookings) {
+        return {
+          eligible: false,
+          reason: '❌ FIRST50 is exclusively valid on your first booking with CineVerse. Since you already have prior bookings, this offer cannot be applied.',
+          isFirstBookingLock: true,
+        };
+      }
+      return { eligible: true };
+    }
+    if (offer.code === 'GROUP100') {
+      if (selectedSeats.length < 2) {
+        return { eligible: false, reason: 'Select at least 2 seats to unlock flat ₹100 discount (Currently 1 selected).' };
+      }
+      return { eligible: true };
+    }
+    if (offer.code === 'WEEKEND25') {
+      const isWeekend = ['Fri', 'Sat', 'Sun', 'Friday', 'Saturday', 'Sunday'].some((d) => (selectedDate || '').includes(d));
+      if (selectedSeats.length < 2 && !isWeekend) {
+        return { eligible: false, reason: 'Requires at least 2 seats or a weekend showtime (Friday to Sunday).' };
+      }
+      return { eligible: true };
+    }
+    if (offer.code === 'VIP50') {
+      const hasVip = selectedSeats.some((s) => {
+        const row = String(s.row || s.id || '').toUpperCase()[0];
+        return ['F', 'G', 'H', 'I', 'J'].includes(row) || (s.tier && s.tier !== 'STANDARD');
+      });
+      if (!hasVip) {
+        return { eligible: false, reason: 'Requires selecting VIP Prime or Royal Recliner luxury seats (Rows F to J).' };
+      }
+      return { eligible: true };
+    }
+    if (offer.code === 'SNACKCOMBO') {
+      const snackCount = Object.values(snackCart).reduce((sum, item) => sum + item.qty, 0);
+      if (snackCount === 0) {
+        return { eligible: false, reason: 'Add at least 1 snack or drink to your order to unlock 15% combo savings.' };
+      }
+      return { eligible: true };
+    }
+    return { eligible: true };
+  };
+
+  // Helper to calculate exact discount amount
+  const calculateOfferDiscount = (offer, tSubtotal, sSubtotal) => {
+    if (!offer) return 0;
+    if (offer.type === 'flat') {
+      return Math.min(tSubtotal + sSubtotal, offer.discountFlat || 0);
+    }
+    if (offer.type === 'percent_total') {
+      const raw = (tSubtotal + sSubtotal) * (offer.discountPercent / 100);
+      return Math.min(tSubtotal + sSubtotal, Math.round(raw));
+    }
+    // Percentage of ticketSubtotal
+    const raw = tSubtotal * (offer.discountPercent / 100);
+    const capped = offer.maxDiscount ? Math.min(offer.maxDiscount, raw) : raw;
+    return Math.min(tSubtotal, Math.round(capped));
+  };
+
   const [paymentMethod, setPaymentMethod] = useState('card'); // 'card', 'upi', 'netbanking'
   const [cardDetails, setCardDetails] = useState({
     name: user?.name || 'Aman Sharma',
@@ -237,23 +408,48 @@ export const BookingModal = ({
     }
   };
 
-  const handleApplyPromo = () => {
-    const code = promoCode.trim().toUpperCase();
-    if (code === 'CINE20') {
-      setDiscount(0.2);
-      alert('🎉 Promo Code CINE20 Applied! 20% Discount on tickets.');
-    } else if (code === 'FIRST50') {
-      setDiscount(0.5);
-      alert('🎉 Promo Code FIRST50 Applied! 50% Discount on tickets.');
-    } else {
-      alert('Invalid promo code. Try CINE20 or FIRST50.');
+  const handleApplyOffer = (offerOrCode) => {
+    setPromoFeedback(null);
+    const code = (typeof offerOrCode === 'string' ? offerOrCode : offerOrCode.code).trim().toUpperCase();
+    const offer = ALL_OFFERS.find((o) => o.code === code);
+
+    if (!offer) {
+      setPromoFeedback({
+        type: 'error',
+        message: `Invalid coupon code "${code}". Try CINE20, WEEKEND25, or GROUP100!`,
+      });
+      return;
     }
+
+    const check = checkOfferEligibility(offer);
+    if (!check.eligible) {
+      setPromoFeedback({
+        type: 'error',
+        message: check.reason,
+      });
+      return;
+    }
+
+    const calculatedDisc = calculateOfferDiscount(offer, ticketSubtotal, snacksSubtotal);
+    setAppliedOffer({ ...offer, discountAmount: calculatedDisc });
+    setPromoCode(offer.code);
+    setPromoFeedback({
+      type: 'success',
+      message: `🎉 Offer ${offer.code} Applied! You saved ₹${calculatedDisc} on this booking!`,
+    });
+  };
+
+  const handleRemoveOffer = () => {
+    setAppliedOffer(null);
+    setPromoCode('');
+    setPromoFeedback(null);
   };
 
   // Calculations
   const ticketSubtotal = selectedSeats.reduce((sum, s) => sum + s.price, 0);
-  const discountAmount = ticketSubtotal * discount;
   const snacksSubtotal = Object.values(snackCart).reduce((sum, item) => sum + item.snack.price * item.qty, 0);
+  const discountAmount = appliedOffer ? calculateOfferDiscount(appliedOffer, ticketSubtotal, snacksSubtotal) : 0;
+  const discount = ticketSubtotal > 0 ? discountAmount / ticketSubtotal : 0;
   const convenienceFee = ticketSubtotal > 0 ? 30 : 0;
   const grandTotal = Math.max(0, ticketSubtotal - discountAmount + snacksSubtotal + convenienceFee);
 
@@ -412,7 +608,9 @@ export const BookingModal = ({
       beverage_price: snacksSubtotal,
       convenience_fee: convenienceFee,
       discount: discountAmount,
-      promo_code: promoCode,
+      discount_amount: discountAmount,
+      discount_code: appliedOffer ? appliedOffer.code : promoCode || null,
+      promo_code: appliedOffer ? appliedOffer.code : promoCode || null,
       total_amount: grandTotal,
       payment_method: paymentMethod,
       gateway: paymentMethod === 'upi' ? 'UPI Dynamic QR Gateway' : paymentMethod === 'card' ? 'Stripe Instant Checkout' : 'NetBanking Portal',
@@ -454,6 +652,22 @@ export const BookingModal = ({
 
       setConfirmedBooking(confirmed);
       setStep(5);
+
+      // Record in local user storage so FIRST50 cannot be reused on subsequent bookings
+      try {
+        const storageKey = user?.id
+          ? `cineverse_bookings_${user.id}`
+          : user?.email
+          ? `cineverse_bookings_${user.email.replace(/[^a-zA-Z0-9]/g, '_')}`
+          : 'cineverse_bookings_guest';
+        const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!existing.some((b) => b.booking_code === confirmed.booking_code || b.id === confirmed.id)) {
+          localStorage.setItem(storageKey, JSON.stringify([confirmed, ...existing]));
+        }
+      } catch (saveErr) {
+        console.warn('Could not cache booking:', saveErr);
+      }
+
       if (onBookingComplete) onBookingComplete(confirmed);
     } catch (err) {
       console.warn('Booking transaction note, confirming verified pass:', err);
@@ -468,6 +682,22 @@ export const BookingModal = ({
       };
       setConfirmedBooking(fallbackConfirmed);
       setStep(5);
+
+      // Record in local user storage so FIRST50 cannot be reused on subsequent bookings
+      try {
+        const storageKey = user?.id
+          ? `cineverse_bookings_${user.id}`
+          : user?.email
+          ? `cineverse_bookings_${user.email.replace(/[^a-zA-Z0-9]/g, '_')}`
+          : 'cineverse_bookings_guest';
+        const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!existing.some((b) => b.booking_code === fallbackConfirmed.booking_code || b.id === fallbackConfirmed.id)) {
+          localStorage.setItem(storageKey, JSON.stringify([fallbackConfirmed, ...existing]));
+        }
+      } catch (saveErr) {
+        console.warn('Could not cache fallback booking:', saveErr);
+      }
+
       if (onBookingComplete) onBookingComplete(fallbackConfirmed);
     } finally {
       setProcessing(false);
@@ -486,6 +716,7 @@ export const BookingModal = ({
   return (
     <div className="modal-overlay" onClick={onClose} style={{ zIndex: 1100 }}>
       <div
+        ref={modalContainerRef}
         className="modal-container"
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -574,7 +805,7 @@ export const BookingModal = ({
               { id: 1, label: '1. Cinema & Time' },
               { id: 2, label: '2. Grand Auditorium Seats' },
               { id: 3, label: '3. Gourmet Snacks' },
-              { id: 4, label: '4. Stripe Payment' },
+              { id: 4, label: '4. Payments' },
             ].map((s) => (
               <div
                 key={s.id}
@@ -1044,13 +1275,33 @@ export const BookingModal = ({
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: 12 }}>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <button onClick={() => setStep(1)} className="btn btn-secondary">
                   ← Change Cinema / Time
                 </button>
                 <button
                   disabled={selectedSeats.length === 0}
-                  onClick={() => setStep(3)}
+                  onClick={() => {
+                    setStep(3);
+                    if (modalContainerRef.current) modalContainerRef.current.scrollTop = 0;
+                  }}
+                  className="btn btn-secondary"
+                  style={{
+                    padding: '12px 20px',
+                    fontSize: '0.92rem',
+                    fontWeight: 700,
+                    opacity: selectedSeats.length === 0 ? 0.4 : 1,
+                    cursor: selectedSeats.length === 0 ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  🍿 Add Snacks
+                </button>
+                <button
+                  disabled={selectedSeats.length === 0}
+                  onClick={() => {
+                    setStep(4);
+                    if (modalContainerRef.current) modalContainerRef.current.scrollTop = 0;
+                  }}
                   className="btn btn-primary"
                   style={{
                     padding: '12px 28px',
@@ -1060,7 +1311,7 @@ export const BookingModal = ({
                     cursor: selectedSeats.length === 0 ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  Add Snacks & Food →
+                  Proceed to Payments →
                 </button>
               </div>
             </div>
@@ -1258,8 +1509,15 @@ export const BookingModal = ({
                 ← Back to Seats
               </button>
 
-              <button onClick={() => setStep(4)} className="btn btn-primary" style={{ padding: '12px 32px', fontSize: '0.95rem' }}>
-                Proceed to Stripe Checkout →
+              <button
+                onClick={() => {
+                  setStep(4);
+                  if (modalContainerRef.current) modalContainerRef.current.scrollTop = 0;
+                }}
+                className="btn btn-primary"
+                style={{ padding: '12px 32px', fontSize: '0.95rem', fontWeight: 800 }}
+              >
+                Proceed to Payments →
               </button>
             </div>
           </div>
@@ -1336,35 +1594,232 @@ export const BookingModal = ({
                   </div>
                 )}
 
-                {/* Promo Code Input */}
+                {/* Interactive Offers & Coupons Center */}
                 <div style={{ marginTop: 20 }}>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 6 }}>
-                    HAVE A DISCOUNT COUPON? (Try <strong style={{ color: '#f59e0b' }}>CINE20</strong> or{' '}
-                    <strong style={{ color: '#f59e0b' }}>FIRST50</strong>)
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'white', display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span>🎟️ Exclusive Offers &amp; Coupons</span>
+                      {hasPriorBookings && (
+                        <span style={{ fontSize: '0.7rem', color: '#94a3b8', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: 12 }}>
+                          Returning Cinephile
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div style={{ display: 'flex', gap: 8 }}>
+
+                  {/* Active Applied Offer Banner */}
+                  {appliedOffer ? (
+                    <div
+                      style={{
+                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        border: '1px solid #10b981',
+                        borderRadius: 10,
+                        padding: '12px 16px',
+                        marginBottom: 14,
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontWeight: 800, color: '#10b981', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span>🎉 {appliedOffer.code} Applied</span>
+                          <span style={{ fontSize: '0.78rem', background: '#10b981', color: 'black', padding: '1px 6px', borderRadius: 4, fontWeight: 800 }}>
+                            SAVED ₹{discountAmount}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: '0.78rem', color: '#a7f3d0', marginTop: 3 }}>
+                          {appliedOffer.description}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleRemoveOffer}
+                        style={{
+                          background: 'rgba(239, 68, 68, 0.2)',
+                          border: '1px solid #ef4444',
+                          color: '#f87171',
+                          borderRadius: 6,
+                          padding: '5px 10px',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        ✕ Remove
+                      </button>
+                    </div>
+                  ) : null}
+
+                  {/* Feedback notice if any error */}
+                  {promoFeedback && promoFeedback.type === 'error' && (
+                    <div
+                      style={{
+                        backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                        border: '1px solid #ef4444',
+                        color: '#fca5a5',
+                        borderRadius: 8,
+                        padding: '10px 14px',
+                        fontSize: '0.82rem',
+                        marginBottom: 12,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                      }}
+                    >
+                      <span>⚠️</span>
+                      <div style={{ flex: 1 }}>{promoFeedback.message}</div>
+                    </div>
+                  )}
+
+                  {/* Manual Coupon Input Box */}
+                  <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
                     <input
                       type="text"
-                      placeholder="COUPON CODE"
+                      placeholder="ENTER COUPON CODE (e.g. CINE20)"
                       value={promoCode}
-                      onChange={(e) => setPromoCode(e.target.value)}
+                      onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleApplyOffer(promoCode);
+                        }
+                      }}
                       style={{
                         flex: 1,
-                        padding: '9px 14px',
+                        padding: '10px 14px',
                         background: '#0b0d14',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        border: '1px solid rgba(255, 255, 255, 0.15)',
                         borderRadius: 8,
                         color: 'white',
                         textTransform: 'uppercase',
                         fontSize: '0.85rem',
+                        fontWeight: 700,
+                        letterSpacing: 0.5,
                       }}
                     />
-                    <button onClick={handleApplyPromo} className="btn btn-secondary" style={{ padding: '9px 18px', fontSize: '0.85rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => handleApplyOffer(promoCode)}
+                      className="btn btn-secondary"
+                      style={{
+                        padding: '10px 20px',
+                        fontSize: '0.85rem',
+                        fontWeight: 700,
+                        backgroundColor: 'rgba(229, 9, 20, 0.15)',
+                        borderColor: 'var(--accent-red)',
+                      }}
+                    >
                       Apply
                     </button>
                   </div>
+
+                  {/* Available Offers Grid / List */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 10, maxHeight: 230, overflowY: 'auto', paddingRight: 4 }}>
+                    {ALL_OFFERS.map((offer) => {
+                      const isApplied = appliedOffer?.code === offer.code;
+                      const check = checkOfferEligibility(offer);
+                      const isLocked = !check.eligible;
+
+                      return (
+                        <div
+                          key={offer.code}
+                          style={{
+                            backgroundColor: isApplied
+                              ? 'rgba(16, 185, 129, 0.12)'
+                              : isLocked
+                              ? 'rgba(255, 255, 255, 0.03)'
+                              : '#181d2c',
+                            border: `1px solid ${
+                              isApplied
+                                ? '#10b981'
+                                : isLocked
+                                ? 'rgba(255, 255, 255, 0.08)'
+                                : 'rgba(255, 255, 255, 0.12)'
+                            }`,
+                            borderRadius: 10,
+                            padding: '10px 12px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            opacity: isLocked ? 0.75 : 1,
+                            transition: 'all 0.2s ease',
+                          }}
+                        >
+                          <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                              <span
+                                style={{
+                                  fontSize: '0.68rem',
+                                  fontWeight: 800,
+                                  color: offer.tagColor,
+                                  backgroundColor: 'rgba(0,0,0,0.3)',
+                                  padding: '2px 8px',
+                                  borderRadius: 10,
+                                  border: `1px solid ${offer.tagColor}40`,
+                                }}
+                              >
+                                {offer.badge}
+                              </span>
+                              <strong style={{ fontSize: '0.92rem', color: '#ffd700', letterSpacing: 0.8 }}>
+                                {offer.code}
+                              </strong>
+                            </div>
+                            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'white', marginBottom: 2 }}>
+                              {offer.title}
+                            </div>
+                            <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.35, marginBottom: 8 }}>
+                              {offer.description}
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                            <span style={{ fontSize: '0.68rem', color: isLocked ? '#f87171' : 'var(--text-muted)' }}>
+                              {isLocked ? (check.isFirstBookingLock ? '🔒 First Booking Only (Used)' : check.reason) : offer.conditionText}
+                            </span>
+                            {isApplied ? (
+                              <button
+                                type="button"
+                                disabled
+                                style={{
+                                  backgroundColor: '#10b981',
+                                  color: 'black',
+                                  border: 'none',
+                                  borderRadius: 6,
+                                  padding: '4px 10px',
+                                  fontSize: '0.72rem',
+                                  fontWeight: 800,
+                                }}
+                              >
+                                ✓ Applied
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleApplyOffer(offer)}
+                                disabled={isLocked}
+                                style={{
+                                  backgroundColor: isLocked ? 'rgba(255,255,255,0.05)' : 'rgba(229, 9, 20, 0.2)',
+                                  border: `1px solid ${isLocked ? 'rgba(255,255,255,0.1)' : 'var(--accent-red)'}`,
+                                  color: isLocked ? '#6b7280' : 'white',
+                                  borderRadius: 6,
+                                  padding: '4px 12px',
+                                  fontSize: '0.75rem',
+                                  fontWeight: 700,
+                                  cursor: isLocked ? 'not-allowed' : 'pointer',
+                                }}
+                              >
+                                {isLocked ? 'Locked' : 'Apply'}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
+
 
               {/* Payment Methods & Final Bill */}
               <div>
@@ -1384,7 +1839,7 @@ export const BookingModal = ({
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 16 }}>
                     {[
-                      { id: 'card', label: '💳 Card (Stripe)' },
+                      { id: 'card', label: '💳 Credit / Debit Card' },
                       { id: 'upi', label: '⚡ UPI / QR' },
                       { id: 'netbanking', label: '🏦 NetBanking' },
                     ].map((m) => (
@@ -1413,7 +1868,7 @@ export const BookingModal = ({
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                       <div>
                         <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>
-                          CARD NUMBER (STRIPE TEST ACTIVE)
+                          CARD NUMBER
                         </label>
                         <input
                           type="text"
@@ -1626,9 +2081,9 @@ export const BookingModal = ({
                     <span>Tickets Subtotal</span>
                     <span style={{ color: 'white' }}>₹{ticketSubtotal}</span>
                   </div>
-                  {discount > 0 && (
+                  {discountAmount > 0 && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', color: '#10b981', fontWeight: 700 }}>
-                      <span>Discount ({discount * 100}%)</span>
+                      <span>Discount {appliedOffer ? `(${appliedOffer.code})` : ''}</span>
                       <span>- ₹{discountAmount.toFixed(0)}</span>
                     </div>
                   )}
@@ -1670,7 +2125,7 @@ export const BookingModal = ({
                       borderRadius: 10,
                     }}
                   >
-                    {processing ? 'Processing Stripe Gateway...' : `💳 Pay ₹${grandTotal.toFixed(0)} & Confirm Pass`}
+                    {processing ? 'Processing Payment...' : `💳 Pay ₹${grandTotal.toFixed(0)} & Confirm Pass`}
                   </button>
 
                   <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-muted)', margin: '4px 0 0' }}>
@@ -1857,12 +2312,13 @@ export const BookingModal = ({
               </button>
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={() => printTicketPass(confirmedBooking, movie)}
                 className="btn btn-secondary"
-                style={{ padding: '12px 22px', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: 6 }}
+                style={{ padding: '12px 22px', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
               >
-                🖨️ Print / Save PDF
+                🖨️ Print Ticket / Save PDF
               </button>
+
               <button
                 type="button"
                 onClick={onClose}

@@ -205,22 +205,66 @@ h1, h2, h3, h4, h5, h6 {
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  nav, footer, .modal-overlay, .btn, button, input, .no-print {
+
+  /* Hide navigation, footers, buttons, inputs and other UI chrome */
+  nav,
+  footer,
+  header,
+  .navbar,
+  .btn,
+  button,
+  input,
+  .no-print,
+  #root > nav,
+  #root > footer,
+  #root > div:not(.modal-overlay) {
     display: none !important;
   }
+
+  /* When modal is open, ensure overlay doesn't hide contents */
+  .modal-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
   .modal-container {
     border: none !important;
     box-shadow: none !important;
     max-width: 100% !important;
     background: transparent !important;
     padding: 0 !important;
+    overflow: visible !important;
   }
+
+  /* Show only the printable ticket pass */
   .cinema-pass-printable {
-    border: 2px solid #000 !important;
-    background: #fff !important;
-    color: #000 !important;
+    display: block !important;
+    border: 2px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
     box-shadow: none !important;
+    margin: 10px auto !important;
+    max-width: 540px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cinema-pass-printable * {
+    color: #000000 !important;
+  }
+
+  .cinema-pass-printable .badge,
+  .cinema-pass-printable .badge-gold {
+    border: 1px solid #000000 !important;
+    background: #f3f4f6 !important;
+    color: #000000 !important;
   }
 }
+
 

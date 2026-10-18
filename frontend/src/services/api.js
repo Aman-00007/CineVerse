@@ -317,7 +317,7 @@ export const fallbackMovies = [
     id: 'ramayana-part-1',
     title: 'Ramayana: Part 1',
     description: 'Nitesh Tiwari’s monumental epic of the Ramayana chronicling Lord Rama’s exile, celestial battles, and divine steadfastness with world-class VFX by DNEG.',
-    poster_url: 'https://upload.wikimedia.org/wikipedia/en/c/cf/Adipurush_poster.jpeg',
+    poster_url: 'https://upload.wikimedia.org/wikipedia/en/4/48/Ramayana_Part_1_%28poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled',
     backdrop_url: 'https://image.tmdb.org/t/p/w1280/4woSOUD0equAYzvwhWBHIJDCM88.jpg',
     trailer_url: 'https://www.youtube.com/embed/hJ5f_F53aQY',
     duration_min: 185,
@@ -340,9 +340,9 @@ export const fallbackMovies = [
     id: 'avengers-doomsday',
     title: 'Avengers: Doomsday',
     description: 'The multiverse collides as the newly formed Avengers encounter the multiverse mastermind Victor Von Doom, sparking a cosmic war for existence.',
-    poster_url: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
-    backdrop_url: 'https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg',
-    trailer_url: 'https://www.youtube.com/embed/1pHDWnXmKMY',
+    poster_url: 'https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled',
+    backdrop_url: 'https://imgs.search.brave.com/koAHRz1Ow5vjuFox1OP379dtot7DFdMkv1g16YewuHY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cuZmlsbXNwb3RsaWdodC5uZXQvd3AtY29udGVudC91cGxvYWRzLzIwMjYvMDIvQXZlbmdlcnMtRG9vbXNkYXktQmFja2Ryb3AuanBn',
+    trailer_url: 'https://www.youtube.com/embed/irVNGjRFZGk',
     duration_min: 175,
     rating: 9.7,
     votes: 610000,
@@ -487,10 +487,103 @@ export const fallbackBeverages = [
   }
 ];
 
+export const fallbackOffers = [
+  {
+    code: 'FIRST50',
+    title: 'First Booking Special',
+    badge: 'NEW CINEPHILE',
+    discountType: 'percent',
+    discountPercent: 50,
+    maxDiscount: 250,
+    firstBookingOnly: true,
+    description: 'Flat 50% OFF (up to ₹250) on your very first movie ticket booking with CineVerse!',
+    terms: 'Valid only on your 1st ticket booking per account. Cannot be reused.',
+  },
+  {
+    code: 'CINE20',
+    title: 'CineVerse Premiere Discount',
+    badge: 'ALL CINEPHILES',
+    discountType: 'percent',
+    discountPercent: 20,
+    maxDiscount: null,
+    firstBookingOnly: false,
+    description: 'Instant 20% OFF on movie tickets for all cinephiles with no minimum ticket limit!',
+    terms: 'Valid on all movies and showtimes.',
+  },
+  {
+    code: 'WEEKEND25',
+    title: 'Weekend Blockbuster Bonanza',
+    badge: 'WEEKEND SPECIAL',
+    discountType: 'percent',
+    discountPercent: 25,
+    maxDiscount: 300,
+    minSeats: 2,
+    firstBookingOnly: false,
+    description: '25% OFF on weekend showtimes (Fri-Sun) or when booking 2 or more tickets!',
+    terms: 'Minimum 2 seats or weekend showtime required.',
+  },
+  {
+    code: 'STUDENT30',
+    title: 'Student & Youth Cinephile Pass',
+    badge: 'STUDENT SPECIAL',
+    discountType: 'percent',
+    discountPercent: 30,
+    maxDiscount: 200,
+    firstBookingOnly: false,
+    description: 'Special 30% OFF discount for college students, youth & movie clubs!',
+    terms: 'Valid for student cinephiles on any cinema showtime.',
+  },
+  {
+    code: 'GROUP100',
+    title: 'Squad & Family Pass',
+    badge: '2+ SEATS',
+    discountType: 'flat',
+    discountAmount: 100,
+    minSeats: 2,
+    firstBookingOnly: false,
+    description: 'Flat ₹100 instant cash discount when booking with friends or family (2+ seats)!',
+    terms: 'Requires a minimum of 2 seats selected.',
+  },
+  {
+    code: 'VIP50',
+    title: 'Royal Recliner & VIP Luxury Pass',
+    badge: 'VIP / RECLINERS',
+    discountType: 'flat',
+    discountAmount: 150,
+    requiresVip: true,
+    firstBookingOnly: false,
+    description: 'Flat ₹150 OFF when upgrading to VIP Prime or Royal Recliner luxury seats!',
+    terms: 'Valid when booking seats in VIP (F, G, H) or Recliner (I, J) tiers.',
+  },
+  {
+    code: 'SNACKCOMBO',
+    title: 'Popcorn & Movie Combo Saver',
+    badge: 'SNACKS ADDED',
+    discountType: 'percent_total',
+    discountPercent: 15,
+    requiresSnacks: true,
+    firstBookingOnly: false,
+    description: '15% OFF total bill (tickets + concessions) when adding cinema snacks!',
+    terms: 'Requires at least 1 snack or drink in your order.',
+  },
+  {
+    code: 'CINE10',
+    title: 'Standard CineVerse 10% Pass',
+    badge: 'SPECIAL',
+    discountType: 'percent',
+    discountPercent: 10,
+    maxDiscount: null,
+    firstBookingOnly: false,
+    description: '10% OFF on movie tickets.',
+    terms: 'Valid on all tickets.',
+  },
+];
+
 const getAuthHeaders = () => {
   const token = localStorage.getItem('cineverse_token');
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
+
 
 export const api = {
   // ─── Movies API ───
@@ -805,6 +898,41 @@ export const api = {
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Failed to cancel booking');
     return data;
+  },
+
+  // ─── Exclusive Offers & Coupon Validation ───
+  async getAvailableOffers() {
+    try {
+      const token = localStorage.getItem('cineverse_token');
+      const res = await fetch(`${BASE_URL}/bookings/coupons`, {
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      if (!res.ok) throw new Error('Failed to load offers');
+      const data = await res.json();
+      return data.offers || fallbackOffers;
+    } catch {
+      return fallbackOffers;
+    }
+  },
+
+  async validateCoupon(payload) {
+    try {
+      const token = localStorage.getItem('cineverse_token');
+      const res = await fetch(`${BASE_URL}/bookings/validate-coupon`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      return data;
+    } catch (err) {
+      return null;
+    }
   },
 
   // ─── AI Assistant (Gemini / CineBot) ───

@@ -121,19 +121,35 @@ exports.getUpcoming = async (req, res, next) => {
   }
 };
 
-// 4. Movie by ID with shows
+// 4. Movie by ID with shows (Supports UUID or title/slug lookup)
 exports.getMovieById = async (req, res, next) => {
   try {
-    const movie = await Movie.findByPk(req.params.id, {
-      include: [{
-        model: Show,
-        as: 'shows',
-        where: { show_date: { [Op.gte]: new Date().toISOString().split('T')[0] }, is_active: true },
-        required: false,
-        include: [{ model: Theatre, as: 'theatre' }],
-        order: [['show_date', 'ASC'], ['show_time', 'ASC']],
-      }],
-    });
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(req.params.id);
+    const includeConfig = [{
+      model: Show,
+      as: 'shows',
+      where: { show_date: { [Op.gte]: new Date().toISOString().split('T')[0] }, is_active: true },
+      required: false,
+      include: [{ model: Theatre, as: 'theatre' }],
+      order: [['show_date', 'ASC'], ['show_time', 'ASC']],
+    }];
+
+    let movie = null;
+    if (isUUID) {
+      movie = await Movie.findByPk(req.params.id, { include: includeConfig });
+    }
+    if (!movie) {
+      const searchTitle = req.params.id.replace(/-/g, ' ').trim();
+      movie = await Movie.findOne({
+        where: {
+          [Op.or]: [
+            { title: { [Op.iLike]: req.params.id.trim() } },
+            { title: { [Op.iLike]: searchTitle } },
+          ]
+        },
+        include: includeConfig,
+      });
+    }
 
     if (!movie) return res.status(404).json({ success: false, message: 'Movie not found' });
     res.json({ success: true, data: movie });
@@ -238,11 +254,30 @@ const normalizeTrailerUrl = (url) => {
   return trimmed;
 };
 
-// 7. Update Movie (Enables Admin to fix wrong trailer links, posters, titles, backdrops, etc.)
+// 7. Update Movie (Enables Admin to fix wrong trailer links, posters, titles, backdrops in real-time in PostgreSQL)
 exports.updateMovie = async (req, res, next) => {
   try {
-    const movie = await Movie.findByPk(req.params.id);
-    if (!movie) return res.status(404).json({ success: false, message: 'Movie not found' });
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(req.params.id);
+    let movie = null;
+    if (isUUID) {
+      movie = await Movie.findByPk(req.params.id);
+    }
+    if (!movie) {
+      const searchTitle = (req.body?.title || req.params.id).replace(/-/g, ' ').trim();
+      movie = await Movie.findOne({
+        where: {
+          [Op.or]: [
+            { title: { [Op.iLike]: req.params.id.trim() } },
+            { title: { [Op.iLike]: searchTitle } },
+            ...(req.body?.title ? [{ title: { [Op.iLike]: req.body.title.trim() } }] : []),
+          ]
+        }
+      });
+    }
+
+    if (!movie) {
+      return res.status(404).json({ success: false, message: `Movie "${req.params.id}" not found in database` });
+    }
 
     const updateData = { ...req.body };
     if (updateData.trailer_url) {
@@ -253,7 +288,73 @@ exports.updateMovie = async (req, res, next) => {
     }
 
     const previousStatus = movie.status;
+
+    const fieldsToUpdate = [];
+    const replacements = { id: movie.id };
+
+    if (updateData.title) {
+      fieldsToUpdate.push(`title = :title`);
+      replacements.title = updateData.title;
+    }
+    if (updateData.poster_url) {
+      fieldsToUpdate.push(`poster_url = :poster_url`);
+      replacements.poster_url = updateData.poster_url;
+    }
+    if (updateData.backdrop_url) {
+      fieldsToUpdate.push(`backdrop_url = :backdrop_url`);
+      replacements.backdrop_url = updateData.backdrop_url;
+    }
+    if (updateData.banner_url) {
+      fieldsToUpdate.push(`banner_url = :banner_url`);
+      replacements.banner_url = updateData.banner_url;
+    }
+    if (updateData.trailer_url) {
+      fieldsToUpdate.push(`trailer_url = :trailer_url`);
+      replacements.trailer_url = updateData.trailer_url;
+    }
+    if (updateData.status) {
+      fieldsToUpdate.push(`status = :status`);
+      replacements.status = updateData.status;
+    }
+    if (updateData.release_date) {
+      fieldsToUpdate.push(`release_date = :release_date`);
+      replacements.release_date = updateData.release_date;
+    }
+    if (updateData.rating !== undefined) {
+      fieldsToUpdate.push(`rating = :rating`);
+      replacements.rating = parseFloat(updateData.rating) || 8.0;
+    }
+    if (updateData.votes !== undefined) {
+      fieldsToUpdate.push(`votes = :votes`);
+      replacements.votes = parseInt(updateData.votes, 10) || 1000;
+    }
+    if (updateData.duration_min !== undefined) {
+      fieldsToUpdate.push(`duration_min = :duration_min`);
+      replacements.duration_min = parseInt(updateData.duration_min, 10) || 120;
+    }
+    if (updateData.description) {
+      fieldsToUpdate.push(`description = :description`);
+      replacements.description = updateData.description;
+    }
+    fieldsToUpdate.push(`"updatedAt" = NOW()`);
+
+    const rawSql = `UPDATE movies SET ${fieldsToUpdate.join(', ')} WHERE id = :id;`;
+
+    console.log(`\n======================================================`);
+    console.log(`🔥 [EXECUTING RAW POSTGRESQL UPDATE QUERY]:`);
+    console.log(rawSql);
+    console.log(`Params:`, replacements);
+    console.log(`======================================================\n`);
+
+    // 1. Execute explicit raw SQL UPDATE query in PostgreSQL database
+    await Movie.sequelize.query(rawSql, {
+      replacements,
+      type: Movie.sequelize.QueryTypes.UPDATE,
+    });
+
+    // 2. Update complex array & JSONB fields via Sequelize
     await movie.update(updateData);
+    await movie.reload();
 
     // If status changed to now_showing, create shows if none exist
     if (movie.status === 'now_showing' && previousStatus !== 'now_showing') {
@@ -263,16 +364,38 @@ exports.updateMovie = async (req, res, next) => {
       }
     }
 
-    res.json({ success: true, message: `Movie "${movie.title}" updated successfully in database!`, data: movie });
+    res.json({
+      success: true,
+      message: `Movie "${movie.title}" updated successfully in PostgreSQL database!`,
+      sql_query_executed: rawSql,
+      data: movie
+    });
   } catch (err) {
+    console.error('Update movie error:', err);
     next(err);
   }
 };
 
-// 8. Delete Movie (Removes old movie and associated records)
+// 8. Delete Movie (Removes movie and associated records)
 exports.deleteMovie = async (req, res, next) => {
   try {
-    const movie = await Movie.findByPk(req.params.id);
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(req.params.id);
+    let movie = null;
+    if (isUUID) {
+      movie = await Movie.findByPk(req.params.id);
+    }
+    if (!movie) {
+      const searchTitle = req.params.id.replace(/-/g, ' ').trim();
+      movie = await Movie.findOne({
+        where: {
+          [Op.or]: [
+            { title: { [Op.iLike]: req.params.id.trim() } },
+            { title: { [Op.iLike]: searchTitle } },
+          ]
+        }
+      });
+    }
+
     if (!movie) return res.status(404).json({ success: false, message: 'Movie not found' });
 
     const title = movie.title;
@@ -332,35 +455,53 @@ exports.aiSearchAndAdd = async (req, res, next) => {
   }
 };
 
-// 10. Sync / Seed Clean 2026 Real-Time Movies (Deletes old 2024/2025 movies and seeds all 2026 blockbusters)
+// 10. Sync / Seed Clean 2026 Real-Time Movies (Updates existing movies and seeds missing 2026 blockbusters safely)
 exports.sync2026Movies = async (req, res, next) => {
   try {
-    console.log('🔄 Cleaning old movies and syncing authentic 2026 database catalog...');
+    console.log('🔄 Syncing authentic 2026 database catalog with latest posters, backdrops, and trailers...');
 
-    // Delete existing shows to avoid orphan foreign keys
-    await Show.destroy({ where: {} });
-    // Delete all movies
-    await Movie.destroy({ where: {} });
-
-    // Seed all 2026 real-world movies
-    const createdMovies = [];
+    const processedMovies = [];
     for (const m of REAL_2026_MOVIES) {
-      const movie = await Movie.create({
-        ...m,
-        banner_url: m.backdrop_url,
+      const existing = await Movie.findOne({
+        where: { title: { [Op.iLike]: m.title.trim() } }
       });
-      createdMovies.push(movie);
 
-      if (movie.status === 'now_showing') {
-        await createShowsForMovie(movie);
+      if (existing) {
+        // PRESERVE admin's custom edits (poster, backdrop, trailer) if already set in DB!
+        await existing.update({
+          ...m,
+          poster_url: existing.poster_url || m.poster_url,
+          backdrop_url: existing.backdrop_url || m.backdrop_url,
+          banner_url: existing.banner_url || m.backdrop_url,
+          trailer_url: existing.trailer_url || m.trailer_url,
+        });
+
+        // Ensure showtimes exist if movie is now_showing
+        if (existing.status === 'now_showing') {
+          const showCount = await Show.count({ where: { movie_id: existing.id } });
+          if (showCount === 0) {
+            await createShowsForMovie(existing);
+          }
+        }
+        processedMovies.push(existing);
+      } else {
+        const created = await Movie.create({
+          ...m,
+          banner_url: m.backdrop_url,
+        });
+
+        if (created.status === 'now_showing') {
+          await createShowsForMovie(created);
+        }
+        processedMovies.push(created);
       }
     }
 
     res.json({
       success: true,
-      message: `Database synchronized with ${createdMovies.length} authentic 2026 movies and showtimes!`,
-      total: createdMovies.length,
-      data: createdMovies,
+      message: `Database synchronized with ${processedMovies.length} authentic 2026 movies and showtimes!`,
+      total: processedMovies.length,
+      data: processedMovies,
     });
   } catch (err) {
     console.error('Sync 2026 movies error:', err.message);

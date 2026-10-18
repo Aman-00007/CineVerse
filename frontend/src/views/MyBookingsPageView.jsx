@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FilmIcon, TicketIcon, XIcon, SearchIcon, SparklesIcon } from '../components/Icons';
 import { formatSeatList } from '../components/TicketsModal';
 import { getPaymentQrCodeUrl } from '../services/api';
+import { printTicketPass } from '../utils/ticketPrinter';
 
 export const MyBookingsPageView = ({
   bookings = [],
@@ -567,6 +568,30 @@ export const MyBookingsPageView = ({
                       {status.isCancelled ? 'QR VOIDED' : 'TAP TO ENLARGE PASS'}
                     </span>
 
+                    {/* Quick Print Button */}
+                    {!status.isCancelled && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          printTicketPass(b);
+                        }}
+                        className="btn btn-secondary"
+                        style={{
+                          width: '100%',
+                          fontSize: '0.75rem',
+                          padding: '6px 8px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 4,
+                          fontWeight: 600,
+                        }}
+                        title="Print only this ticket"
+                      >
+                        🖨️ Print Ticket
+                      </button>
+                    )}
+
                     {/* Cancellation Button / Status */}
                     {status.isCancelled ? (
                       <div style={{ textAlign: 'center', width: '100%' }}>
@@ -806,12 +831,24 @@ export const MyBookingsPageView = ({
 
             <button
               onClick={() => {
-                window.print();
+                printTicketPass(viewQrPass.booking);
               }}
               className="btn btn-secondary"
-              style={{ marginTop: 16, width: '100%', fontSize: '0.85rem' }}
+              style={{
+                marginTop: 16,
+                width: '100%',
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8,
+                backgroundColor: 'rgba(229, 9, 20, 0.1)',
+                borderColor: 'var(--accent-red)',
+                color: 'white',
+              }}
             >
-              🖨️ Print / Save Pass PDF
+              🖨️ Print Ticket / Save PDF
             </button>
           </div>
         </div>
@@ -819,3 +856,4 @@ export const MyBookingsPageView = ({
     </div>
   );
 };
+
