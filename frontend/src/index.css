@@ -73,6 +73,15 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--accent-red);
 }
 
+/* Main content container — keeps everything centered & constrained on wide/zoomed-out screens */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
 /* Glassmorphism utility */
 .glass {
   background: var(--bg-glass);

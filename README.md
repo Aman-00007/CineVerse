@@ -33,6 +33,45 @@
 
 ---
 
+## 📸 Screenshots
+
+> Follow the complete user journey — from discovering a movie to booking seats, paying, and printing your gate pass.
+
+### 1. Home — Movie Discovery Dashboard
+![Home](screenshots/home.png)
+
+### 2. Movie Detail — Showtimes & Theatres
+![Movie Detail](screenshots/movie-detail.png)
+
+### 3. Booking — Grand Auditorium Seat Selection
+![Seat Selection](screenshots/booking-seats.png)
+
+### 4. Booking — Gourmet Snacks & Combos
+![Snacks Step](screenshots/booking-snacks.png)
+
+### 5. Booking — Payment, Coupons & Summary
+![Payment](screenshots/booking-payment.png)
+
+### 6. Ticket — Scannable QR Gate Pass
+![Ticket Pass](screenshots/ticket-pass.png)
+
+### 7. My Bookings — Passes & Cancellation
+![My Bookings](screenshots/my-bookings.png)
+
+### 8. User Profile — Completeness Meter & Preferences
+![Profile](screenshots/profile.png)
+
+### 9. AI CineBot — Cinema Concierge
+![AI CineBot](screenshots/ai-cinebot.png)
+
+### 10. Cinema Arcade — Popcorn Catcher & Trivia
+![Arcade](screenshots/arcade-game.png)
+
+### 11. Concessions — Food & Beverages
+![Snacks](screenshots/snacks.png)
+
+---
+
 ## 🏗️ Project Architecture
 
 ```
